@@ -138,24 +138,40 @@ export function HomeContent({ recentPosts = [] }: { recentPosts?: RecentPost[] }
 
               <div className="space-y-3 max-w-[68ch] text-base text-foreground-secondary leading-relaxed">
                 <p>
-                  I am a PhD student in Computer Science & Engineering at{" "}
+                  I’m a PhD student in Computer Science and Engineering at{" "}
                   <a href="https://www.ucsc.edu" target="_blank" rel="noopener noreferrer" className="gradient-link">
                     UC Santa Cruz
                   </a>
                   , co-advised by{" "}
                   <a href={siteConfig.advisor.url} target="_blank" rel="noopener noreferrer" className="gradient-link">
-                    Prof. Ram Sundara Raman
+                    Ram Sundara Raman
                   </a>{" "}
                   and{" "}
                   <a href="https://people.ucsc.edu/~lgilpin/" target="_blank" rel="noopener noreferrer" className="gradient-link">
-                    Prof. Leilani Gilpin
+                    Leilani Gilpin
                   </a>
-                  . I am also a part-time Research Technologist in the Audits Division at the{" "}
+                  . I’m also a part-time Research Technologist in the Audits Division at the{" "}
                   <a href="https://cppa.ca.gov" target="_blank" rel="noopener noreferrer" className="gradient-link">
                     California Privacy Protection Agency
                   </a>
-                  . I study AI-enabled privacy risks and abuse as sociotechnical problems: how they affect people, and how the people affected keep up with them or fail to. On the harm side, that means new forms of abuse such as non-consensual deepfakes, synthetic media, and abuse sold as a service. On the human side, it means how everyday users form mental models of digital protections, how engineers and practitioners weigh privacy trade-offs under regulatory pressure, and how policymakers read ambiguous or conflicting frameworks. I use large-scale internet measurements, qualitative interviews, and controlled experiments to find where these groups are misaligned. I am also asking whether AI can be turned into a tool for defense: whether the same technology can help users recognize and resist threats, help practitioners build safer systems under regulatory uncertainty, and give policymakers the empirical grounding they need to act.
+                  , where I work with{" "}
+                  <a href="https://privacy.ca.gov/2026/02/california-privacy-protection-agency-names-sabrina-boyson-ross-as-chief-auditor/" className="gradient-link">Sabrina Ross</a>
+                  {" "}and <a href="https://christinahyeung.github.io/" className="gradient-link">Tina Yeung</a>.
                 </p>
+                <p>
+                  AI can introduce new harms, amplify existing ones, and change how personal information is used and shared. My research in <strong>AI safety, privacy, and governance</strong> examines how these risks arise and what safeguards work in practice. I build tools to audit how organizations implement laws and platform policies and to evaluate their effects. My goal is to give regulators, platforms, researchers, and affected communities the evidence to decide where protections are needed and how to improve them. My work spans three areas.
+                </p>
+                <ol className="list-decimal space-y-3 pl-5 text-left marker:font-semibold">
+                  <li>
+                    <strong>AI-enabled harm and abuse.</strong> I study how generative AI expands the reach of online abuse and where platforms can intervene. I examined how sellers advertised deepfake services on a mainstream marketplace (<a href="https://www.ndss-symposium.org/ndss-paper/from-underground-to-mainstream-marketplaces-measuring-ai-enabled-nsfw-deepfakes-on-fiverr/" className="gradient-link">USEC ’26</a>). I also studied the potential for platform governance measures, such as model takedowns, to prevent AI-generated nonconsensual intimate imagery.
+                  </li>
+                  <li>
+                    <strong>Scalable tools for regulatory auditing.</strong> I build tools that help researchers and regulators audit how organizations put laws into practice at scale. In my work on the California Consumer Privacy Act (CCPA), I compared websites’ privacy disclosures with their cookie tracking practices (<a href="https://doi.org/10.1145/3830454.3846679" className="gradient-link">CCS ’26</a>). I also studied how websites implemented U.S. state age-verification laws and how those choices shaped where people accessed adult content online.
+                  </li>
+                  <li>
+                    <strong>Agentic safety and privacy.</strong> I’m exploring how to design and evaluate AI agents that respect <strong>contextual privacy</strong> across tasks and jurisdictions.
+                  </li>
+                </ol>
               </div>
 
               {/* Social links — moved up into bio */}
