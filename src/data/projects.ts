@@ -15,7 +15,8 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    title: "Measuring Model-Level Interventions Against AI-Generated Intimate-Image Abuse",
+    title:
+      "There Is No Free Takedown: On Governing Open-Weight Models Through Marketplace Interventions Against AI-Generated Intimate-Image Abuse",
     authors: ["Mohamed Moustafa Dawoud (lead author)"],
     status: "Under Review",
     description:
