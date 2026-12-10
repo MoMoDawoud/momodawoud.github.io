@@ -29,6 +29,41 @@ export interface Publication {
 
 export const publications: Publication[] = [
   {
+    id: "age-verification-2027",
+    title: "The Impact of US Age Verification Laws on Adult Content Consumption",
+    authors: [
+      "Alejandro Cuevas",
+      "Mohamed Moustafa Dawoud",
+      "Zhibin Shen",
+      "Ram Sundara Raman",
+      "Manoel Horta Ribeiro",
+    ],
+    venue: "36th USENIX Security Symposium (USENIX Security 27)",
+    shortVenue: "USENIX Security 2027",
+    year: 2027,
+    type: "conference",
+    abstract:
+      "We leverage individual-level panel data derived from mobile browsing activity to study the impact of age verification laws on adult content consumption, from both compliant and non-compliant sites, in the US.",
+    summary:
+      "Using individual-level mobile browsing panel data, we estimate how US state age verification laws changed adult content consumption at compliant and non-compliant sites.",
+    tags: [
+      "Policy Impact",
+      "Regulatory Auditing",
+      "Quasi-Experimental",
+      "Difference-in-Differences",
+      "Adult Content",
+    ],
+    links: {},
+    citations: 0,
+    status: "To appear",
+    bibtex: `@inproceedings{cuevas2027ageverification,
+  title={The Impact of US Age Verification Laws on Adult Content Consumption},
+  author={Cuevas, Alejandro and Dawoud, Mohamed Moustafa and Shen, Zhibin and Sundara Raman, Ram and Horta Ribeiro, Manoel},
+  booktitle={36th USENIX Security Symposium (USENIX Security 27)},
+  year={2027}
+}`,
+  },
+  {
     id: "privaudit-ccpa-2026",
     title:
       "PrivAudit: A Dual-Lens Auditing Framework for Website Privacy Practices under the CCPA",
