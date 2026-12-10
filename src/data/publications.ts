@@ -55,18 +55,20 @@ export const publications: Publication[] = [
     ],
     image: "/publications/privaudit-ccpa.png",
     links: {
-      paper: "https://arxiv.org/abs/2609.09697",
+      paper: "https://dl.acm.org/doi/10.1145/3830454.3846679",
       pdf: "https://arxiv.org/pdf/2609.09697",
       code: "https://github.com/r-andlab/PrivAudit",
+      doi: "10.1145/3830454.3846679",
     },
     citations: 0,
-    status: "To appear",
     selected: true,
     bibtex: `@inproceedings{dawoud2026privaudit,
   title={PrivAudit: A Dual-Lens Auditing Framework for Website Privacy Practices under the CCPA},
   author={Dawoud, Mohamed Moustafa and Aggarwal, Riya and Krishnamurthy, Likith Rahul and Sundara Raman, Ram},
   booktitle={Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security (CCS)},
-  year={2026}
+  publisher={ACM},
+  year={2026},
+  doi={10.1145/3830454.3846679}
 }`,
   },
   {
