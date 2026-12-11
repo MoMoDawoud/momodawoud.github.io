@@ -30,6 +30,11 @@ const policyAndAdvocacy = [
 const academicService = [
   {
     role: "Program Committee Member",
+    org: "Symposium on Usable Security and Privacy (USEC), co-located with NDSS",
+    year: "2027",
+  },
+  {
+    role: "Program Committee Member",
     org: "USENIX Conference on Privacy Engineering Practice and Respect (PEPR)",
     year: "2027",
   },
