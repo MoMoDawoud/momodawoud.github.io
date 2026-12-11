@@ -16,6 +16,7 @@ import { FadeIn } from "@/components/animations/fade-in";
    ───────────────────────────────────────── */
 
 const news: { date: string; text: string; mood?: "good" | "bad"; link?: { text: string; href: string } }[] = [
+  { date: "Dec 2026", text: "Paper on the impact of US age-verification laws on adult content consumption accepted at USENIX Security 2027", mood: "good" },
   { date: "Dec 2026", text: "Joined the Program Committee for USEC 2027, the Symposium on Usable Security and Privacy (co-located with NDSS)", mood: "good" },
   { date: "Nov 2026", text: "Joined the Program Committee for USENIX PEPR '27 (Conference on Privacy Engineering Practice and Respect)", mood: "good" },
   { date: "Nov 2026", text: "Gave a guest lecture on online safety, privacy and trust in the age of AI in CSE 253 Network Security at UC Santa Cruz", mood: "good" },
