@@ -15,30 +15,30 @@ import { FadeIn } from "@/components/animations/fade-in";
    DATA
    ───────────────────────────────────────── */
 
-const news: { date: string; text: string; mood?: "good" | "bad"; link?: { text: string; href: string } }[] = [
-  { date: "Dec 2026", text: "Paper on the impact of US age-verification laws on adult content consumption accepted at USENIX Security 2027", mood: "good" },
-  { date: "Dec 2026", text: "Joined the Program Committee for USEC 2027, the Symposium on Usable Security and Privacy (co-located with NDSS)", mood: "good" },
-  { date: "Nov 2026", text: "Joined the Program Committee for USENIX PEPR '27 (Conference on Privacy Engineering Practice and Respect)", mood: "good" },
-  { date: "Nov 2026", text: "Gave two guest lectures in CSE 253 Network Security at UC Santa Cruz: \"Online Safety, Privacy and Trust in the Age of AI\" and \"AI for Safety and Safety for AI\"", mood: "good" },
-  { date: "Nov 2026", text: "Presenting PrivAudit at IETF 127 in San Francisco, in the IRTF Measurement and Analysis for Protocols Research Group (MAPRG)", mood: "good", link: { text: "IETF 127", href: "https://datatracker.ietf.org/meeting/127/materials/agenda-127-maprg" } },
-  { date: "Oct 2026", text: "Serving as a reviewer for ICWSM 2027 and ACM FAccT 2027", mood: "good" },
-  { date: "Aug 2026", text: "PrivAudit accepted at ACM CCS 2026: a dual-lens framework for auditing website privacy under the CCPA, pairing LLM analysis of privacy policies with automated measurement of real tracking behavior", mood: "good" },
-  { date: "Jun 2026", text: "Joined the California Privacy Protection Agency as a part-time Research Technologist in the Audits Division", mood: "good" },
-  { date: "Mar 2026", text: "Paper rejected from IMC '26. Back to the drawing board", mood: "bad" },
-  { date: "Mar 2026", text: "Completed my Master of Science in Computer Science & Engineering at UC Santa Cruz, en route to the PhD", mood: "good" },
-  { date: "Mar 2026", text: "Attended the 4th Annual Bay Area HCI Gathering at Santa Clara University, connecting with ~150 researchers" },
-  { date: "Feb 2026", text: "Presented our paper on AI-enabled NSFW deepfakes on Fiverr at USEC 2026 (co-located with NDSS) in San Diego", mood: "good" },
-  { date: "Feb 2026", text: "Paper on AI-enabled deepfakes accepted at USEC 2026, co-located with NDSS (~32% acceptance rate)", mood: "good" },
-  { date: "Feb 2026", text: "Launched Egyptians in CS Research with Badr AlKhamissi: 262 researchers across 16 tracks worldwide", mood: "good" },
-  { date: "Nov 2025", text: "Paper rejected from PETS. Not this cycle; reviews went back into the next version", mood: "bad" },
-  { date: "Jun 2025", text: "Joined UC Santa Cruz as a PhD student, advised by Prof. Ram Sundara Raman", mood: "good" },
-  { date: "Apr 2025", text: "Featured in the Dartmouth Guarini School Student Spotlight, profiled on research, the journey from Zefta to Dartmouth, and STEM advocacy", mood: "good" },
-  { date: "Feb 2025", text: "Selected as AAAS CASE Workshop Delegate, representing Dartmouth in Washington, D.C.", mood: "good" },
-  { date: "Feb 2025", text: "Attended NDSS 2025 and the USEC workshop on human factors of security in San Diego" },
-  { date: "Jan 2025", text: "RaaS paper published in Computers in Human Behavior, analyzing vendor communication themes in darknet ransomware advertisements", mood: "good" },
-  { date: "Jan 2025", text: "Started as Lead Graduate Teaching Assistant at Dartmouth for COSC 55: Security & Privacy", mood: "good" },
-  { date: "Sep 2024", text: "Joined MBZUAI as a Research Associate, working on combating deepfakes and responsible AI" },
-  { date: "Aug 2024", text: "DVa paper published at the 33rd USENIX Security Symposium", mood: "good" },
+const news: { date: string; text: string; mood?: "good" | "bad"; title?: string; link?: { text: string; href: string } }[] = [
+  { date: "December 2026", text: "Our paper The Impact of US Age Verification Laws on Adult Content Consumption has been accepted at USENIX Security 2027! 🎉🎉", mood: "good", title: "The Impact of US Age Verification Laws on Adult Content Consumption" },
+  { date: "December 2026", text: "Invited to serve on the Program Committee of USEC 2027, co-located with NDSS", mood: "good" },
+  { date: "November 2026", text: "Invited to serve on the Program Committee of USENIX PEPR 2027", mood: "good" },
+  { date: "November 2026", text: "Delivered two guest lectures for CSE 253: Network Security at UC Santa Cruz", mood: "good" },
+  { date: "November 2026", text: "Presented PrivAudit at IETF 127 in the IRTF Measurement and Analysis for Protocols Research Group (MAPRG)", mood: "good", link: { text: "IETF 127", href: "https://datatracker.ietf.org/meeting/127/materials/agenda-127-maprg" } },
+  { date: "October 2026", text: "Invited to serve as a reviewer for ICWSM 2027 and ACM FAccT 2027", mood: "good" },
+  { date: "August 2026", text: "Our paper PrivAudit: A Dual-Lens Auditing Framework for Website Privacy Practices under the CCPA has been accepted at ACM CCS 2026! 🎉🎉", mood: "good", title: "PrivAudit: A Dual-Lens Auditing Framework for Website Privacy Practices under the CCPA" },
+  { date: "June 2026", text: "Joined the California Privacy Protection Agency (CPPA) as a part-time Research Technologist in the Audits Division!", mood: "good" },
+  { date: "March 2026", text: "Paper rejected from IMC 2026. Back to the drawing board", mood: "bad" },
+  { date: "March 2026", text: "Completed my Master of Science in Computer Science & Engineering at UC Santa Cruz, en route to the PhD!", mood: "good" },
+  { date: "March 2026", text: "Attended the 4th Annual Bay Area HCI Gathering at Santa Clara University" },
+  { date: "February 2026", text: "Presented our Fiverr deepfakes paper at USEC 2026 (co-located with NDSS) in San Diego", mood: "good" },
+  { date: "February 2026", text: "Our paper From Underground to Mainstream Marketplaces: Measuring AI-Enabled NSFW Deepfakes on Fiverr has been accepted at USEC 2026! 🎉🎉", mood: "good", title: "From Underground to Mainstream Marketplaces: Measuring AI-Enabled NSFW Deepfakes on Fiverr" },
+  { date: "February 2026", text: "Launched Egyptians in CS Research with Badr AlKhamissi, a directory of 262 researchers across 16 research tracks!", mood: "good" },
+  { date: "November 2025", text: "Paper rejected from PETS. Not this cycle; the reviews went into the next version", mood: "bad" },
+  { date: "June 2025", text: "Joined the CSE PhD program at UC Santa Cruz, advised by Prof. Ram Sundara Raman!", mood: "good" },
+  { date: "April 2025", text: "Featured in the Dartmouth Guarini School Student Spotlight!", mood: "good" },
+  { date: "February 2025", text: "Selected as an AAAS CASE Workshop Delegate, representing Dartmouth in Washington, D.C.! 🎉🎉", mood: "good" },
+  { date: "February 2025", text: "Attended NDSS 2025 and USEC 2025 in San Diego" },
+  { date: "January 2025", text: "Our paper Vendor communication themes in darknet Ransomware-as-a-Service (RaaS) advertisements has been published in Computers in Human Behavior! 🎉🎉", mood: "good", title: "Vendor communication themes in darknet Ransomware-as-a-Service (RaaS) advertisements" },
+  { date: "January 2025", text: "Employed by Dartmouth as the Lead Graduate Teaching Assistant for COSC 55: Security & Privacy", mood: "good" },
+  { date: "September 2024", text: "Joined MBZUAI as a Research Associate, working on combating deepfakes and responsible AI" },
+  { date: "August 2024", text: "Our paper DVa: Extracting Victims and Abuse Vectors from Android Accessibility Malware has been published at USENIX Security 2024! 🎉🎉", mood: "good", title: "DVa: Extracting Victims and Abuse Vectors from Android Accessibility Malware" },
 ];
 
 const selectedPublications = publications.filter((p) => p.selected);
@@ -54,6 +54,27 @@ const selectedPublications = publications.filter((p) => p.selected);
 function isOwner(author: string) {
   const a = author.toLowerCase();
   return a.includes("mohamed") && (a.includes("dawoud") || a.includes("moustafa"));
+}
+
+/* Render a news line: italicize the paper title, or link the link text. */
+function renderNewsText(item: (typeof news)[number]) {
+  const mark = item.title ?? item.link?.text;
+  if (!mark || !item.text.includes(mark)) return item.text;
+  const [before, ...rest] = item.text.split(mark);
+  const after = rest.join(mark);
+  return (
+    <>
+      {before}
+      {item.title ? (
+        <em>{mark}</em>
+      ) : (
+        <a href={item.link!.href} target="_blank" rel="noopener noreferrer" className="gradient-link">
+          {mark}
+        </a>
+      )}
+      {after}
+    </>
+  );
 }
 
 function highlightName(authors: string) {
@@ -216,34 +237,13 @@ export function HomeContent({ recentPosts = [] }: { recentPosts?: RecentPost[] }
             <SectionHeading title="News" id="section-news" />
             <div className="space-y-1">
               {visibleNews.map((item, i) => (
-                <div
+                <p
                   key={i}
-                  className="flex gap-3 text-sm leading-relaxed -mx-3 px-3 py-2 rounded-lg hover:bg-accent-subtle transition-colors duration-150"
+                  className="text-base leading-relaxed -mx-3 px-3 py-1.5 rounded-lg text-foreground-secondary hover:bg-accent-subtle transition-colors duration-150"
                 >
-                  <span className="flex items-center gap-2 text-foreground-quaternary flex-shrink-0 w-24">
-                    <span className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${
-                      item.mood === "bad"
-                        ? "bg-red-500"
-                        : item.mood === "good"
-                          ? "bg-emerald-500"
-                          : "bg-foreground-quaternary"
-                    }`} />
-                    <span className="font-mono text-xs tabular-nums">{item.date}</span>
-                  </span>
-                  <span className="text-foreground-secondary">
-                    {item.link && item.text.includes(item.link.text) ? (
-                      <>
-                        {item.text.split(item.link.text)[0]}
-                        <a href={item.link.href} target="_blank" rel="noopener noreferrer" className="gradient-link">
-                          {item.link.text}
-                        </a>
-                        {item.text.split(item.link.text).slice(1).join(item.link.text)}
-                      </>
-                    ) : (
-                      item.text
-                    )}
-                  </span>
-                </div>
+                  <span className="font-semibold text-foreground">{item.date}:</span>{" "}
+                  {renderNewsText(item)}
+                </p>
               ))}
             </div>
             {news.length > 4 && (
