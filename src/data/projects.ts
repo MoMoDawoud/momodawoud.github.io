@@ -39,10 +39,10 @@ export const projects: Project[] = [
   {
     title: "Attack, Defense and AI: A First-Look Measurement of the php2shell Emergency",
     authors: [
-      "Mohamed Moustafa Dawoud",
-      "Wentao Du",
+      "Mohamed Moustafa Dawoud*",
+      "Wentao Du*",
       "Diwen Xue",
-      "Ram Sundara Raman",
+      "Ram Sundara Raman (*equal contribution)",
     ],
     status: "Under Review",
     description:
