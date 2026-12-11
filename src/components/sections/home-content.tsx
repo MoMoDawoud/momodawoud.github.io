@@ -22,7 +22,7 @@ const news: { date: string; text: string; mood?: "good" | "bad"; title?: string;
   { date: "November 2026", text: "Delivered two guest lectures for CSE 253: Network Security at UC Santa Cruz", mood: "good" },
   { date: "November 2026", text: "Presented PrivAudit at IETF 127 in the IRTF Measurement and Analysis for Protocols Research Group (MAPRG)", mood: "good", link: { text: "IETF 127", href: "https://datatracker.ietf.org/meeting/127/materials/agenda-127-maprg" } },
   { date: "October 2026", text: "Invited to serve as a reviewer for ICWSM 2027 and ACM FAccT 2027", mood: "good" },
-  { date: "October 2026", text: "Serving as a CSE Social Co-Chair at UC Santa Cruz this fall, hosting the weekly department social after the CSE Colloquium!", mood: "good" },
+  { date: "October 2026", text: "Serving as a CSE Social Co-Chair at UC Santa Cruz this fall, helping organize the weekly CSE Social that brings students, faculty, and visiting colloquium speakers together after each CSE Colloquium!", mood: "good" },
   { date: "August 2026", text: "Our paper PrivAudit: A Dual-Lens Auditing Framework for Website Privacy Practices under the CCPA has been accepted at ACM CCS 2026! 🎉🎉", mood: "good", title: "PrivAudit: A Dual-Lens Auditing Framework for Website Privacy Practices under the CCPA" },
   { date: "June 2026", text: "Joined the California Privacy Protection Agency (CPPA) as a part-time Research Technologist in the Audits Division!", mood: "good" },
   { date: "March 2026", text: "Paper rejected from IMC 2026. Back to the drawing board", mood: "bad" },

@@ -11,7 +11,7 @@ const communityBuilding = [
     org: "Computer Science and Engineering, UC Santa Cruz",
     year: "2026",
     description:
-      "Co-organize the weekly CSE Social, where graduate students and faculty gather on Fridays after the CSE Colloquium.",
+      "Helped organize the weekly CSE Social throughout Fall 2026, held every Friday after the CSE Colloquium so graduate students, faculty, and visiting speakers could continue the conversation over refreshments.",
   },
   {
     role: "Co-founder, Egyptians in CS Research",
