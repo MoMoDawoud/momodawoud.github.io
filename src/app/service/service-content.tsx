@@ -7,6 +7,13 @@ import { siteConfig } from "@/data/site-config";
 
 const communityBuilding = [
   {
+    role: "CSE Social Co-Chair",
+    org: "Computer Science and Engineering, UC Santa Cruz",
+    year: "2026",
+    description:
+      "Co-organize the weekly CSE Social, where graduate students and faculty gather on Fridays after the CSE Colloquium.",
+  },
+  {
     role: "Co-founder, Egyptians in CS Research",
     org: "egyptians-in-cs.github.io",
     year: "2026",
