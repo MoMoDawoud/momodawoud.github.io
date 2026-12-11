@@ -19,15 +19,15 @@ export const projects: Project[] = [
       "There Is No Free Takedown: On Governing Open-Weight Models Through Marketplace Interventions Against AI-Generated Intimate-Image Abuse",
     authors: [
       "Mohamed Moustafa Dawoud",
-      "Alejandro Cuevas",
       "Elisa Simons",
       "Leilani Gilpin",
       "Allison McDonald",
+      "Alejandro Cuevas",
       "Ram Sundara Raman",
     ],
     status: "Under Review",
     description:
-      "AI-generated non-consensual intimate imagery (AI NCII) is usually fought one image at a time, but the reusable models behind those images stay available. Using CivitAI as a case study, we combine metadata for 67.5 million images with current and archived model records, and simulate model-level restrictions targeting X-rated production and explicit requests involving particular people. Because the same models also power ordinary portraits and consensual adult content, restrictions carry collateral costs: restricting just 139 LoRAs reaches half of the explicit requests involving particular people but also 39.5% of other requests, while more selective targeting cuts that to 5.9% at the price of 23,199 listings. Removal is also not the end: about one in six models deleted from CivitAI still has an exact copy on Hugging Face. We introduce the Model Evidence Exchange, a self-hostable toolkit that lets platforms share dated model notices and supporting evidence.",
+      "Using CivitAI as a case study, we simulate intervention strategies to remove models that facilitate AI-generated non-consensual intimate imagery (AI NCII), combining metadata for 67.5 million images with the models used to generate them. We measure what these restrictions reach, what they cost ordinary users, and whether removed models survive on other platforms.",
     tags: [
       "NCII",
       "Open-Weight Models",
