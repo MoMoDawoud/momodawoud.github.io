@@ -17,7 +17,7 @@ import { FadeIn } from "@/components/animations/fade-in";
 
 const news: { date: string; text: string; mood?: "good" | "bad"; title?: string; link?: { text: string; href: string } }[] = [
   { date: "December 2026", text: "Our paper The Impact of US Age Verification Laws on Adult Content Consumption has been accepted at USENIX Security 2027! 🎉🎉", mood: "good", title: "The Impact of US Age Verification Laws on Adult Content Consumption" },
-  { date: "December 2026", text: "Invited to serve on the Program Committee of USEC 2027, co-located with NDSS", mood: "good" },
+  { date: "December 2026", text: "Joined the Program Committee of USEC 2027, the 17th Workshop on Usable Security and Privacy", mood: "good" },
   { date: "November 2026", text: "Invited to serve on the Program Committee of USENIX PEPR 2027", mood: "good" },
   { date: "November 2026", text: "Delivered two guest lectures for CSE 253: Network Security at UC Santa Cruz", mood: "good" },
   { date: "November 2026", text: "Presented PrivAudit at IETF 127 in the IRTF Measurement and Analysis for Protocols Research Group (MAPRG)", mood: "good", link: { text: "IETF 127", href: "https://datatracker.ietf.org/meeting/127/materials/agenda-127-maprg" } },
