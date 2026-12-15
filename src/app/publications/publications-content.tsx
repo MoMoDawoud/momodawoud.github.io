@@ -196,6 +196,7 @@ function PublicationRow({ publication }: { publication: Publication }) {
                   <a href={item.href} target="_blank" rel="noopener noreferrer" className="link-accent">
                     {item.outlet}
                   </a>
+                  {item.detail && ` (${item.detail})`}
                 </span>
               ))}
             </p>
