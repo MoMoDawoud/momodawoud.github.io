@@ -99,7 +99,7 @@ export const publications: Publication[] = [
       doi: "10.1145/3830454.3846679",
     },
     press: [
-      { outlet: "POLITICO Pro", detail: "California Decoded newsletter, subscribers only", href: "https://subscriber.politicopro.com/newsletter/2026/12/cyber-proofing-california-01211069" },
+      { outlet: "POLITICO Pro", detail: "California Decoded, “Cyber-proofing California,” Privacy section, Dec. 15, 2026", href: "https://subscriber.politicopro.com/newsletter/2026/12/cyber-proofing-california-01211069" },
       { outlet: "UC Santa Cruz News", href: "https://news.ucsc.edu/2026/12/ccpa-cookie-tracking/" },
       { outlet: "The Primary", href: "https://theprimary.com/ai-tech/2026-12-15/commercial-tracking-cookies-california-privacy-law" },
       { outlet: "All About Cookies", href: "https://allaboutcookies.org/global-privacy-control-website-tracking" },
