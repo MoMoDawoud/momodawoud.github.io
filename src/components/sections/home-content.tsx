@@ -92,33 +92,23 @@ function highlightName(authors: string) {
 
 
 /* ─────────────────────────────────────────
-   LAYOUT PIECES
+   SECTION HEADING WITH "VIEW ALL" LINK
    ───────────────────────────────────────── */
 
-const external = { target: "_blank", rel: "noopener noreferrer" } as const;
-
-function Section({ id, title, href, linkLabel = "View all", children }: {
-  id: string; title: string; href?: string; linkLabel?: string; children: React.ReactNode;
-}) {
+function SectionHeading({ title, href, id }: { title: string; href?: string; id?: string }) {
   return (
-    <section aria-labelledby={id} className="border-t border-border pt-8 mt-14">
-      <div className="mb-6 flex items-baseline justify-between gap-4">
-        <h2 id={id} className="font-serif text-2xl font-semibold tracking-tight sm:text-[1.75rem]">{title}</h2>
-        {href && (
-          <Link href={href} className="flex items-center gap-1 text-sm text-foreground-tertiary transition-colors duration-150 hover:text-accent">
-            {linkLabel} <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
-        )}
-      </div>
-      {children}
-    </section>
+    <div className="flex items-baseline justify-between mb-6">
+      <h2 id={id} className="text-xl font-bold tracking-tight">{title}</h2>
+      {href && (
+        <Link
+          href={href}
+          className="text-xs font-mono text-foreground-tertiary hover:text-accent transition-colors duration-150 flex items-center gap-1"
+        >
+          View all <ArrowRight className="h-3 w-3" />
+        </Link>
+      )}
+    </div>
   );
-}
-
-/* "December 2026" -> "Dec 2026" for the narrow date column. */
-function shortDate(date: string) {
-  const [month, year] = date.split(" ");
-  return year ? `${month.slice(0, 3)} ${year}` : date;
 }
 
 /* ─────────────────────────────────────────
@@ -133,253 +123,388 @@ interface RecentPost {
   readingTime: number;
 }
 
-const researchAreas = [
-  {
-    title: "AI-enabled harm and abuse",
-    body: (
-      <>
-        I study how generative AI expands the reach of online abuse and where platforms can intervene. I examined how sellers advertised deepfake services on a mainstream marketplace (<a href="https://www.ndss-symposium.org/ndss-paper/from-underground-to-mainstream-marketplaces-measuring-ai-enabled-nsfw-deepfakes-on-fiverr/" {...external} className="gradient-link">USEC ’26</a>). I also studied the potential for platform governance measures, such as model takedowns, to prevent AI-generated nonconsensual intimate imagery.
-      </>
-    ),
-  },
-  {
-    title: "Scalable tools for regulatory auditing",
-    body: (
-      <>
-        I build tools that help researchers and regulators audit how organizations put laws into practice at scale. In my work on the California Consumer Privacy Act (CCPA), I compared websites’ privacy disclosures with their cookie tracking practices (<a href="https://doi.org/10.1145/3830454.3846679" {...external} className="gradient-link">CCS ’26</a>). I also studied how websites implemented U.S. state age-verification laws and how those choices shaped where people accessed adult content online (USENIX Security ’27).
-      </>
-    ),
-  },
-  {
-    title: "Agentic safety and privacy",
-    body: (
-      <>
-        I’m exploring how to design and evaluate AI agents that respect <strong>contextual privacy</strong> across tasks and jurisdictions.
-      </>
-    ),
-  },
-];
-
-const profileLinks: [string, string][] = [
-  ["Google Scholar", siteConfig.social.googleScholar],
-  ["ORCID", siteConfig.social.orcid],
-  ["GitHub", siteConfig.social.github],
-  ["LinkedIn", siteConfig.social.linkedin],
-  ["Substack", siteConfig.social.substack],
-  ["Email", `mailto:${siteConfig.email}`],
-];
-
-const NEWS_PREVIEW = 5;
-
 export function HomeContent({ recentPosts = [] }: { recentPosts?: RecentPost[] }) {
   const [showAllNews, setShowAllNews] = useState(false);
-  const visibleNews = showAllNews ? news : news.slice(0, NEWS_PREVIEW);
-
-  const posts = [
-    ...recentPosts.map((p) => ({
-      key: p.slug, title: p.title, date: p.date, href: `/blog/${p.slug}`, external: false,
-    })),
-    ...substackPosts.map((p) => ({
-      key: p.href, title: p.title, date: p.date, href: p.href, external: true,
-    })),
-  ]
-    .sort((a, b) => b.date.localeCompare(a.date))
-    .slice(0, 4);
+  const visibleNews = showAllNews ? news : news.slice(0, 4);
 
   return (
-    <div className="mx-auto max-w-3xl px-5 pb-24 pt-12 sm:px-8 sm:pt-16">
-      {/* ── Intro ── */}
-      <FadeIn direction="none">
-        <header className="flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-8">
-          <Image
-            src="/profile_pic.jpeg"
-            alt={siteConfig.name}
-            width={144}
-            height={144}
-            priority
-            className="h-28 w-28 flex-shrink-0 rounded-full object-cover sm:h-36 sm:w-36"
-          />
-          <div>
-            <h1 className="font-serif text-[2.1rem] font-semibold leading-tight tracking-tight sm:text-[2.6rem]">
-              {siteConfig.name}
-            </h1>
-            <p className="mt-1.5 text-base text-foreground-tertiary">
-              PhD student, UC Santa Cruz · Research Technologist, California Privacy Protection Agency
-            </p>
-            <nav aria-label="Profiles" className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 text-[0.95rem]">
-              {profileLinks.map(([label, href]) => (
-                <a key={label} href={href} {...(href.startsWith("mailto:") ? {} : external)} className="gradient-link">
-                  {label}
-                </a>
-              ))}
-            </nav>
-          </div>
-        </header>
+    <div className="pt-16 pb-20">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        <div className="mt-8 space-y-4 text-[1.0625rem] leading-relaxed text-foreground-secondary">
-          <p>
-            I’m a PhD student in Computer Science and Engineering at{" "}
-            <a href="https://www.ucsc.edu" {...external} className="gradient-link">UC Santa Cruz</a>
-            , co-advised by{" "}
-            <a href={siteConfig.advisor.url} {...external} className="gradient-link">Ram Sundara Raman</a>{" "}
-            and{" "}
-            <a href="https://people.ucsc.edu/~lgilpin/" {...external} className="gradient-link">Leilani Gilpin</a>
-            . I’m also a part-time Research Technologist in the Audits Division at the{" "}
-            <a href="https://cppa.ca.gov" {...external} className="gradient-link">California Privacy Protection Agency</a>
-            , where I work with{" "}
-            <a href="https://privacy.ca.gov/2026/02/california-privacy-protection-agency-names-sabrina-boyson-ross-as-chief-auditor/" {...external} className="gradient-link">Sabrina Ross</a>
-            {" "}and{" "}
-            <a href="https://christinahyeung.github.io/" {...external} className="gradient-link">Tina Yeung</a>.
-          </p>
-          <p>
-            AI can introduce new harms, amplify existing ones, and change how personal information is used and shared. My research in <strong className="text-foreground">AI safety, privacy, and governance</strong> examines how these risks arise and what safeguards work in practice. I build tools to audit how organizations implement laws and platform policies and to evaluate their effects. My goal is to give regulators, platforms, researchers, and affected communities the evidence to decide where protections are needed and how to improve them.
-          </p>
-        </div>
-      </FadeIn>
-
-      {/* ── Research ── */}
-      <Section id="section-research" title="Research">
-        <ol className="space-y-6">
-          {researchAreas.map((area, i) => (
-            <li key={area.title} className="grid grid-cols-[1.75rem_1fr] gap-x-2">
-              <span className="font-mono text-sm leading-7 text-accent tabular-nums">{String(i + 1).padStart(2, "0")}</span>
-              <div>
-                <h3 className="text-lg font-semibold leading-7">{area.title}</h3>
-                <p className="mt-1 text-[1.0625rem] leading-relaxed text-foreground-secondary">{area.body}</p>
+        {/* ═══════════════════════════════════════
+            PROFILE
+            ═══════════════════════════════════════ */}
+        <FadeIn direction="none">
+          <section className="pb-12 flex flex-col sm:flex-row items-center sm:items-start gap-6 sm:gap-8">
+            {/* Profile photo with 3D tilt */}
+            <div className="flex-shrink-0">
+              <div className="w-52 h-52 sm:w-72 sm:h-72 rounded-2xl overflow-hidden border-2 border-border">
+                <Image
+                  src="/profile_pic.jpeg"
+                  alt={siteConfig.name}
+                  width={288}
+                  height={288}
+                  className="object-cover w-full h-full"
+                  priority
+                />
               </div>
-            </li>
-          ))}
-        </ol>
-      </Section>
+            </div>
 
-      {/* ── News ── */}
-      <Section id="section-news" title="News">
-        <ul className="space-y-3">
-          {visibleNews.map((item, i) => (
-            <li key={i} className="grid gap-x-5 sm:grid-cols-[5.5rem_1fr]">
-              <span className="font-mono text-sm leading-7 text-foreground-quaternary tabular-nums">{shortDate(item.date)}</span>
-              <p className="leading-7 text-foreground-secondary">{renderNewsText(item)}</p>
-            </li>
-          ))}
-        </ul>
-        {news.length > NEWS_PREVIEW && (
-          <button
-            onClick={() => setShowAllNews(!showAllNews)}
-            className="mt-4 text-sm font-medium gradient-link"
-            aria-expanded={showAllNews}
-          >
-            {showAllNews ? "Show less" : `Show all ${news.length} items`}
-          </button>
-        )}
-      </Section>
+            {/* Bio */}
+            <div className="text-center sm:text-left">
+              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight mb-1">
+                {siteConfig.name}
+              </h1>
 
-      {/* ── Selected publications ── */}
-      <Section id="section-publications" title="Selected publications" href="/publications" linkLabel="All publications">
-        <ul className="space-y-9">
-          {selectedPublications.map((pub) => (
-            <li key={pub.id} className="flex flex-col gap-4 sm:flex-row sm:gap-6">
-              {pub.image && (
-                <a
-                  href={pub.links.paper}
-                  {...external}
-                  tabIndex={-1}
-                  aria-hidden="true"
-                  className="relative block aspect-[16/10] w-full flex-shrink-0 overflow-hidden rounded-md border border-border bg-white sm:w-44"
-                >
-                  <Image src={pub.image} alt="" fill className="object-contain" sizes="(max-width: 639px) 100vw, 176px" />
-                </a>
-              )}
-              <div className="min-w-0">
-                <h3 className="text-lg font-semibold leading-snug">
-                  <a href={pub.links.paper} {...external} className="transition-colors duration-150 hover:text-accent">
-                    {pub.title}
+              {/* Affiliation badge */}
+              <p className="font-mono text-xs text-foreground-quaternary tracking-wide mb-2">
+                <span className="inline-block w-1.5 h-1.5 rounded-full bg-accent mr-1.5 align-middle" />
+                PhD Student · UC Santa Cruz
+              </p>
+
+
+              <div className="space-y-3 max-w-[68ch] text-base text-foreground-secondary leading-relaxed">
+                <p>
+                  I’m a PhD student in Computer Science and Engineering at{" "}
+                  <a href="https://www.ucsc.edu" target="_blank" rel="noopener noreferrer" className="gradient-link">
+                    UC Santa Cruz
                   </a>
-                </h3>
-                <p className="mt-1 text-[0.95rem] leading-relaxed text-foreground-tertiary">
-                  {highlightName(pub.authors.join(", "))}
+                  , co-advised by{" "}
+                  <a href={siteConfig.advisor.url} target="_blank" rel="noopener noreferrer" className="gradient-link">
+                    Ram Sundara Raman
+                  </a>{" "}
+                  and{" "}
+                  <a href="https://people.ucsc.edu/~lgilpin/" target="_blank" rel="noopener noreferrer" className="gradient-link">
+                    Leilani Gilpin
+                  </a>
+                  . I’m also a part-time Research Technologist in the Audits Division at the{" "}
+                  <a href="https://cppa.ca.gov" target="_blank" rel="noopener noreferrer" className="gradient-link">
+                    California Privacy Protection Agency
+                  </a>
+                  , where I work with{" "}
+                  <a href="https://privacy.ca.gov/2026/02/california-privacy-protection-agency-names-sabrina-boyson-ross-as-chief-auditor/" className="gradient-link">Sabrina Ross</a>
+                  {" "}and <a href="https://christinahyeung.github.io/" className="gradient-link">Tina Yeung</a>.
                 </p>
-                <p className="mt-0.5 text-[0.95rem] text-foreground-secondary">
-                  <span className="italic">{pub.shortVenue ?? pub.venue}</span>
-                  {pub.status && <span className="ml-2 font-mono text-xs uppercase tracking-wider text-accent">{pub.status}</span>}
+                <p>
+                  AI can introduce new harms, amplify existing ones, and change how personal information is used and shared. My research in <strong>AI safety, privacy, and governance</strong> examines how these risks arise and what safeguards work in practice. I build tools to audit how organizations implement laws and platform policies and to evaluate their effects. My goal is to give regulators, platforms, researchers, and affected communities the evidence to decide where protections are needed and how to improve them. My work spans three areas.
                 </p>
-                <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-mono text-sm">
-                  {pub.links.paper && <a href={pub.links.paper} {...external} className="link-accent">[Paper]</a>}
-                  {pub.links.pdf && <a href={pub.links.pdf} {...external} className="link-accent">[PDF]</a>}
-                  {pub.links.code && <a href={pub.links.code} {...external} className="link-accent">[Code]</a>}
-                </div>
-                {pub.press && pub.press.length > 0 && (
-                  <p className="mt-2 text-sm leading-relaxed text-foreground-tertiary">
-                    In the news:{" "}
-                    {pub.press.map((item, i) => (
-                      <span key={item.href}>
-                        {i > 0 && " · "}
-                        <a href={item.href} {...external} className="gradient-link">{item.outlet}</a>
+                <ol className="list-decimal space-y-3 pl-5 text-left marker:font-semibold">
+                  <li>
+                    <strong>AI-enabled harm and abuse.</strong> I study how generative AI expands the reach of online abuse and where platforms can intervene. I examined how sellers advertised deepfake services on a mainstream marketplace (<a href="https://www.ndss-symposium.org/ndss-paper/from-underground-to-mainstream-marketplaces-measuring-ai-enabled-nsfw-deepfakes-on-fiverr/" className="gradient-link">USEC ’26</a>). I also studied the potential for platform governance measures, such as model takedowns, to prevent AI-generated nonconsensual intimate imagery.
+                  </li>
+                  <li>
+                    <strong>Scalable tools for regulatory auditing.</strong> I build tools that help researchers and regulators audit how organizations put laws into practice at scale. In my work on the California Consumer Privacy Act (CCPA), I compared websites’ privacy disclosures with their cookie tracking practices (<a href="https://doi.org/10.1145/3830454.3846679" className="gradient-link">CCS ’26</a>). I also studied how websites implemented U.S. state age-verification laws and how those choices shaped where people accessed adult content online (USENIX Security ’27).
+                  </li>
+                  <li>
+                    <strong>Agentic safety and privacy.</strong> I’m exploring how to design and evaluate AI agents that respect <strong>contextual privacy</strong> across tasks and jurisdictions.
+                  </li>
+                </ol>
+              </div>
+
+              {/* Social links — moved up into bio */}
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 mt-4 text-sm justify-center sm:justify-start">
+                <a href={siteConfig.social.googleScholar} target="_blank" rel="noopener noreferrer" className="gradient-link text-foreground-tertiary">
+                  Scholar
+                </a>
+                <span className="text-foreground-quaternary">&middot;</span>
+                <a href={siteConfig.social.orcid} target="_blank" rel="noopener noreferrer" className="gradient-link text-foreground-tertiary">
+                  ORCID
+                </a>
+                <span className="text-foreground-quaternary">&middot;</span>
+                <a href={siteConfig.social.substack} target="_blank" rel="noopener noreferrer" className="gradient-link text-foreground-tertiary">
+                  Substack
+                </a>
+                <span className="text-foreground-quaternary">&middot;</span>
+                <a href={siteConfig.social.github} target="_blank" rel="noopener noreferrer" className="gradient-link text-foreground-tertiary">
+                  GitHub
+                </a>
+                <span className="text-foreground-quaternary">&middot;</span>
+                <a href={siteConfig.social.linkedin} target="_blank" rel="noopener noreferrer" className="gradient-link text-foreground-tertiary">
+                  LinkedIn
+                </a>
+                <span className="text-foreground-quaternary">&middot;</span>
+                <a href={`mailto:${siteConfig.email}`} className="gradient-link text-foreground-tertiary">
+                  Email
+                </a>
+              </div>
+            </div>
+          </section>
+        </FadeIn>
+
+
+        {/* ═══════════════════════════════════════
+            NEWS
+            ═══════════════════════════════════════ */}
+        <FadeIn direction="none" delay={0.05}>
+          <section className="mb-16" aria-labelledby="section-news">
+            <SectionHeading title="News" id="section-news" />
+            <div className="space-y-1">
+              {visibleNews.map((item, i) => (
+                <p
+                  key={i}
+                  className="text-base leading-relaxed -mx-3 px-3 py-1.5 rounded-lg text-foreground-secondary hover:bg-accent-subtle transition-colors duration-150"
+                >
+                  <span className="font-semibold text-foreground">{item.date}:</span>{" "}
+                  {renderNewsText(item)}
+                </p>
+              ))}
+            </div>
+            {news.length > 4 && (
+              <button
+                onClick={() => setShowAllNews(!showAllNews)}
+                className="mt-3 text-sm gradient-link font-medium"
+                aria-expanded={showAllNews}
+                aria-label={showAllNews ? "Show fewer news items" : "Show all news items"}
+              >
+                {showAllNews ? "Show Less" : "See More"}
+              </button>
+            )}
+          </section>
+        </FadeIn>
+
+        {/* ═══════════════════════════════════════
+            WORK IN PROGRESS
+            ═══════════════════════════════════════ */}
+        <FadeIn direction="none" delay={0.08}>
+          <section className="mb-16" aria-labelledby="section-wip">
+            <SectionHeading title="Work in Progress" id="section-wip" />
+            <div className="space-y-4">
+              {projects.map((project) => (
+                <div
+                  key={project.title}
+                  className="p-4 rounded-xl border border-border"
+                >
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 mb-1">
+                    <h3 className="text-base font-semibold leading-snug">
+                      {project.title}
+                    </h3>
+                    <span className="font-mono text-[0.6rem] uppercase tracking-wider text-accent border border-accent/40 rounded px-1.5 py-0.5 flex-shrink-0">
+                      {project.status}
+                    </span>
+                  </div>
+                  <p className="text-xs text-foreground-tertiary leading-relaxed mb-2">
+                    {highlightName(project.authors.join(", "))}
+                  </p>
+                  <p className="text-xs text-foreground-secondary leading-relaxed mb-3">
+                    {project.description}
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {project.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="font-mono text-[0.6rem] text-foreground-quaternary bg-muted px-2 py-0.5 rounded-full"
+                      >
+                        {tag}
                       </span>
                     ))}
-                  </p>
-                )}
-              </div>
-            </li>
-          ))}
-        </ul>
-      </Section>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        </FadeIn>
 
-      {/* ── Work in progress ── */}
-      <Section id="section-wip" title="Work in progress">
-        <ul className="space-y-7">
-          {projects.map((project) => (
-            <li key={project.title}>
-              <h3 className="text-lg font-semibold leading-snug">
-                {project.title}
-                <span className="ml-2 inline-block whitespace-nowrap align-middle font-mono text-xs font-normal uppercase tracking-wider text-accent">{project.status}</span>
-              </h3>
-              <p className="mt-1 text-[0.95rem] leading-relaxed text-foreground-tertiary">
-                {highlightName(project.authors.join(", "))}
-              </p>
-              <p className="mt-2 leading-relaxed text-foreground-secondary">{project.description}</p>
-            </li>
-          ))}
-        </ul>
-      </Section>
+        {/* ── divider ── */}
+        <hr className="border-border mb-16" />
 
-      {/* ── Writing ── */}
-      {posts.length > 0 && (
-        <Section id="section-posts" title="Writing" href="/blog" linkLabel="All posts">
-          <ul className="divide-y divide-border">
-            {posts.map((post) => {
-              const inner = (
-                <>
-                  <span className="font-mono text-sm whitespace-nowrap text-foreground-quaternary tabular-nums sm:w-28 sm:flex-shrink-0">
-                    {formatPostDate(post.date, "short")}
-                  </span>
-                  <span className="font-medium transition-colors duration-150 group-hover:text-accent">
-                    {post.title}
-                    {post.external && <span className="ml-2 font-mono text-xs uppercase tracking-wider text-foreground-quaternary">Substack</span>}
-                  </span>
-                </>
-              );
-              const cls = "group flex flex-col gap-1 py-3 sm:flex-row sm:items-baseline sm:gap-5";
-              return (
-                <li key={post.key}>
-                  {post.external ? (
-                    <a href={post.href} {...external} className={cls}>{inner}</a>
+        {/* ═══════════════════════════════════════
+            PUBLICATIONS
+            ═══════════════════════════════════════ */}
+        <section className="mb-16" aria-labelledby="section-publications">
+          <SectionHeading title="Publications" href="/publications" id="section-publications" />
+
+          <div className="space-y-4">
+            {selectedPublications.map((pub) => (
+              <FadeIn key={pub.id} direction="none" delay={0.02}>
+                {/* A div, not a wrapping <a>: the footer carries more than one
+                    link, and anchors cannot nest. */}
+                <div className="group card-hover flex flex-col sm:flex-row gap-5 p-4 rounded-xl border border-border hover:border-accent/30 hover:bg-accent-subtle">
+                  {/* Thumbnail */}
+                  <a
+                    href={pub.links.paper}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    tabIndex={-1}
+                    aria-hidden="true"
+                    className="relative block w-full sm:w-56 sm:flex-shrink-0 aspect-[16/10] rounded-lg overflow-hidden bg-muted border border-border"
+                  >
+                    <Image
+                      src={pub.image ?? ''}
+                      alt=""
+                      fill
+                      className="object-cover transition-transform duration-300 group-hover:scale-105"
+                      sizes="(max-width: 640px) 100vw, 224px"
+                    />
+                  </a>
+
+                  {/* Text content */}
+                  <div className="flex-1 min-w-0">
+                    <span className="font-mono text-xs text-foreground-quaternary tabular-nums">
+                      {pub.year}
+                    </span>
+                    <h3 className="text-base font-semibold leading-snug mb-1">
+                      <a
+                        href={pub.links.paper}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group-hover:text-accent transition-colors duration-150"
+                      >
+                        {pub.title}
+                      </a>
+                    </h3>
+                    <p className="text-xs text-foreground-tertiary leading-relaxed mb-1">
+                      {highlightName(pub.authors.join(', '))}
+                    </p>
+                    <p className="text-xs italic text-foreground-quaternary mb-2">
+                      {pub.shortVenue ?? pub.venue}
+                      {pub.status && (
+                        <span className="not-italic font-mono uppercase tracking-wider text-[0.6rem] text-accent ml-2">
+                          {pub.status}
+                        </span>
+                      )}
+                    </p>
+                    <p className="text-xs text-foreground-secondary leading-relaxed mb-2">
+                      {pub.summary ?? pub.abstract}
+                    </p>
+                    <div className="flex flex-wrap gap-x-3 text-xs font-mono">
+                      <a
+                        href={pub.links.paper}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="gradient-link"
+                      >
+                        [Paper]
+                      </a>
+                      {pub.links.code && (
+                        <a
+                          href={pub.links.code}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="gradient-link"
+                        >
+                          [Code]
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </FadeIn>
+            ))}
+          </div>
+        </section>
+
+        {/* ── divider ── */}
+        <hr className="border-border mb-16" />
+
+        {/* ═══════════════════════════════════════
+            RECENT POSTS
+            ═══════════════════════════════════════ */}
+        <FadeIn direction="none" delay={0.09}>
+          <section className="mb-16" aria-labelledby="section-posts">
+            <SectionHeading title="Recent Posts" href="/blog" id="section-posts" />
+            <div className="space-y-2">
+              {[
+                ...recentPosts.map((p) => ({
+                  key: p.slug,
+                  title: p.title,
+                  date: p.date,
+                  description: p.description,
+                  href: `/blog/${p.slug}`,
+                  external: false,
+                  readingTime: p.readingTime as number | undefined,
+                })),
+                ...substackPosts.map((p) => ({
+                  key: p.href,
+                  title: p.title,
+                  date: p.date,
+                  description: p.subtitle,
+                  href: p.href,
+                  external: true,
+                  readingTime: undefined as number | undefined,
+                })),
+              ]
+                .sort((a, b) => b.date.localeCompare(a.date))
+                .slice(0, 5)
+                .map((post) => {
+                  const body = (
+                    <>
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-1">
+                        <span className="font-mono text-xs text-foreground-quaternary tabular-nums">
+                          {formatPostDate(post.date, "short")}
+                        </span>
+                        {post.readingTime != null && (
+                          <>
+                            <span className="text-foreground-quaternary">·</span>
+                            <span className="font-mono text-xs text-foreground-quaternary">
+                              {post.readingTime} min read
+                            </span>
+                          </>
+                        )}
+                        {post.external && (
+                          <>
+                            <span className="text-foreground-quaternary">·</span>
+                            <span className="font-mono text-[0.6rem] uppercase tracking-wider text-accent">
+                              Substack
+                            </span>
+                          </>
+                        )}
+                      </div>
+                      <h3 className="text-sm font-semibold leading-snug group-hover:text-accent transition-colors duration-150">
+                        {post.title}
+                      </h3>
+                      {post.description && (
+                        <p className="text-xs text-foreground-tertiary leading-relaxed mt-1">
+                          {post.description}
+                        </p>
+                      )}
+                    </>
+                  );
+                  const cls =
+                    "group block -mx-3 px-3 py-3 rounded-lg hover:bg-accent-subtle transition-colors duration-150";
+                  return post.external ? (
+                    <a
+                      key={post.key}
+                      href={post.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={cls}
+                    >
+                      {body}
+                    </a>
                   ) : (
-                    <Link href={post.href} className={cls}>{inner}</Link>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-        </Section>
-      )}
+                    <Link key={post.key} href={post.href} className={cls}>
+                      {body}
+                    </Link>
+                  );
+                })}
+            </div>
+          </section>
+        </FadeIn>
 
-      {/* ── Contact ── */}
-      <Section id="section-contact" title="Get in touch">
-        <p className="leading-relaxed text-foreground-secondary">
-          I welcome research collaborations and enjoy mentoring students finding their path. If something here resonated, email me at{" "}
-          <a href={`mailto:${siteConfig.email}`} className="gradient-link">{siteConfig.email}</a>.
-        </p>
-      </Section>
+        {/* ── divider ── */}
+        <hr className="border-border mb-16" />
+
+        {/* ═══════════════════════════════════════
+            LET'S COLLABORATE
+            ═══════════════════════════════════════ */}
+        <FadeIn direction="none" delay={0.1}>
+          <section className="mb-16" aria-labelledby="section-collaborate">
+            <h2 id="section-collaborate" className="text-xl font-bold tracking-tight mb-3">
+              Let&apos;s Collaborate
+            </h2>
+            <p className="text-sm text-foreground-secondary leading-relaxed mb-5 max-w-xl">
+              I welcome research collaborations and enjoy mentoring students finding their path. If something here resonated, I&apos;d love to connect.
+            </p>
+            <a
+              href={`mailto:${siteConfig.email}`}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-border hover:border-accent/30 text-sm font-medium transition-colors duration-150 hover:bg-accent-subtle"
+            >
+              Get in touch <ArrowRight className="h-3.5 w-3.5" />
+            </a>
+          </section>
+        </FadeIn>
+
+      </div>
     </div>
   );
 }
