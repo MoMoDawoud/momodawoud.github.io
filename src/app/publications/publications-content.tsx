@@ -187,6 +187,20 @@ function PublicationRow({ publication }: { publication: Publication }) {
             )}
           </div>
 
+          {publication.press && publication.press.length > 0 && (
+            <p className="mt-1.5 font-mono text-[0.7rem] text-foreground-quaternary">
+              In the news:{" "}
+              {publication.press.map((item, i) => (
+                <span key={item.href}>
+                  {i > 0 && " · "}
+                  <a href={item.href} target="_blank" rel="noopener noreferrer" className="link-accent">
+                    {item.outlet}
+                  </a>
+                </span>
+              ))}
+            </p>
+          )}
+
           {publication.tags.length > 0 && (
             <div className="flex flex-wrap gap-1.5 mt-2.5">
               {publication.tags.map((tag) => (

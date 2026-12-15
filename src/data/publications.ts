@@ -21,6 +21,8 @@ export interface Publication {
     doi?: string;
   };
   citations?: number;
+  /** Media coverage of the paper, most prominent outlet first. */
+  press?: { outlet: string; href: string }[];
   /** Publication status when not yet published, e.g. "To appear". */
   status?: string;
   selected?: boolean;
@@ -95,6 +97,12 @@ export const publications: Publication[] = [
       code: "https://github.com/r-andlab/PrivAudit",
       doi: "10.1145/3830454.3846679",
     },
+    press: [
+      { outlet: "POLITICO Pro", href: "https://subscriber.politicopro.com/newsletter/2026/12/cyber-proofing-california-01211069" },
+      { outlet: "UC Santa Cruz News", href: "https://news.ucsc.edu/2026/12/ccpa-cookie-tracking/" },
+      { outlet: "The Primary", href: "https://theprimary.com/ai-tech/2026-12-15/commercial-tracking-cookies-california-privacy-law" },
+      { outlet: "All About Cookies", href: "https://allaboutcookies.org/global-privacy-control-website-tracking" },
+    ],
     citations: 0,
     selected: true,
     bibtex: `@inproceedings{dawoud2026privaudit,

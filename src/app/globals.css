@@ -669,3 +669,110 @@ hr,
 .anim-stagger > *:nth-child(9) { animation-delay: 0.64s; }
 .anim-stagger > *:nth-child(10) { animation-delay: 0.72s; }
 .anim-stagger > *:nth-child(11) { animation-delay: 0.8s; }
+
+/* The opening pairs the research statement with a browsable stack of papers. */
+.notebook-opening {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 2.5rem;
+}
+.notebook-author { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.3rem; }
+.notebook-author img { width: clamp(3.2rem, 6vw, 5.2rem); aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
+.notebook-author h1, .notebook-theme-title {
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 550;
+  letter-spacing: -.035em;
+  line-height: 1.06;
+}
+.notebook-author h1 { font-size: clamp(2.35rem, 4.7vw, 4.9rem); max-width: 13ch; }
+.notebook-prose, .notebook-themes article p, .notebook-entry-prose {
+  font-size: clamp(1.08rem, .98rem + .32vw, 1.25rem);
+  line-height: 1.62;
+  max-width: 67ch;
+  text-wrap: pretty;
+}
+.notebook-links { margin-top: 1.25rem; font-size: 1rem; }
+.notebook-links a { padding-block: .2rem; }
+.notebook-prose a, .notebook-themes a {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-underline-offset: .16em;
+}
+.notebook-prose a:hover, .notebook-themes a:hover { text-decoration-color: currentColor; }
+.notebook-plate {
+  margin: 0;
+  position: relative;
+  padding: clamp(1.8rem, 3vw, 3rem) clamp(1.5rem, 3.8vw, 4rem) 1rem;
+  background-color: color-mix(in srgb, var(--accent) 9%, var(--background));
+  background-image: repeating-linear-gradient(0deg, transparent, transparent 24px, color-mix(in srgb, var(--accent) 12%, transparent) 25px);
+}
+.notebook-sheet { width: 100%; margin: 0 auto; position: relative; isolation: isolate; }
+.notebook-sheet::before, .notebook-sheet::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; background: #fff; border: 1px solid #c9c9bd;
+}
+.notebook-sheet::before { transform: rotate(-6deg); }
+.notebook-sheet::after { transform: rotate(4deg); }
+.notebook-sheet a { display: block; transform: rotate(-1deg); background: white; box-shadow: 0 4px 14px #192c332b; }
+.notebook-sheet img { display: block; width: 100%; height: auto; }
+.notebook-plate figcaption { margin-top: 1.6rem; display: flex; justify-content: space-between; align-items: center; gap: .5rem; font: .9rem/1.4 var(--font-mono), monospace; }
+.notebook-plate button { min-height: 44px; min-width: 44px; border: 1px solid var(--border); background: var(--background); cursor: pointer; }
+.notebook-plate button[aria-pressed=true] { background: var(--foreground); color: var(--background); }
+.notebook-themes { border-left: 2px solid var(--accent); }
+.notebook-themes article { display: grid; grid-template-columns: minmax(10rem, .65fr) minmax(0, 1.8fr); gap: clamp(1.5rem, 4vw, 3.5rem); padding: 1.7rem 1.5rem; }
+.notebook-themes article + article { border-top: 1px solid var(--border); }
+.notebook-theme-title { font-size: clamp(1.6rem, 2.8vw, 2.7rem); text-wrap: balance; }
+@media (max-width: 900px) {
+  .notebook-opening { grid-template-columns: 1fr; gap: 1.5rem; }
+  .notebook-plate { width: min(100%, 26rem); justify-self: center; padding-inline: 2rem; }
+  .notebook-sheet { max-width: 12rem; }
+  .notebook-themes article { grid-template-columns: 1fr; gap: .75rem; padding: 1.25rem 0 1.1rem 1rem; }
+}
+
+.notebook-section-title, .notebook-entry-title {
+  font-family: var(--font-serif), Georgia, serif;
+  text-wrap: balance;
+}
+.notebook-section-title {
+  font-size: clamp(1.9rem, 3.5vw, 3rem);
+  font-weight: 550;
+  letter-spacing: -.035em;
+  line-height: 1.13;
+}
+.notebook-entry-title {
+  font-size: clamp(1.3rem, 2vw, 1.85rem);
+  font-weight: 550;
+  letter-spacing: -.02em;
+  line-height: 1.2;
+}
+
+.front-masthead { display:flex; align-items:center; gap:clamp(1rem,3vw,2.5rem); border-bottom:2px solid var(--foreground); padding-bottom:1.3rem; }
+.front-masthead img { width:clamp(4rem,9vw,7rem); aspect-ratio:1; object-fit:cover; border-radius:50%; }
+.front-masthead h1 { font:550 clamp(2.1rem,4.3vw,4.5rem)/1.05 var(--font-serif),Georgia,serif; letter-spacing:-.045em; }
+.front-masthead p { max-width:90ch; margin-top:.65rem; font-size:.94rem; line-height:1.48; color:var(--foreground-secondary); }
+.front-columns { display:grid; grid-template-columns:minmax(0,2.3fr) minmax(0,1.15fr) minmax(0,.85fr); padding:1.65rem 0; gap:clamp(1rem,3vw,2.75rem); border-bottom:1px solid var(--border); }
+.front-columns > :not(:first-child) { border-left:1px solid var(--border); padding-left:clamp(1rem,2vw,2rem); }
+.front-label { font:600 .85rem/1.4 var(--font-mono),monospace; text-transform:uppercase; letter-spacing:.085em; margin-bottom:.85rem; color:var(--accent); }
+.front-directory > div { display:grid; gap:.32rem; justify-items:start; }
+.front-directory .front-social { display:flex; flex-wrap:wrap; gap:.25rem .7rem; border-top:1px solid var(--border); margin-top:.8rem; padding-top:.75rem; font-size:.85rem; }
+.front-mobile-nav { display:none; }
+.front-publications { display:grid; grid-template-columns:minmax(12rem,.55fr) minmax(0,1.6fr); gap:2rem; align-items:start; }
+@media (max-width: 900px) {
+  .front-columns { grid-template-columns:1fr; }
+  .front-columns > :not(:first-child) { padding-left:0; border:0; }
+  .front-directory { display:none; }
+  .front-mobile-nav { display:flex; flex-wrap:wrap; gap:.4rem 1rem; align-items:baseline; padding:.7rem 0; border-bottom:1px solid var(--border); }
+  .front-mobile-nav details { position:relative; }
+  .front-mobile-nav summary { cursor:pointer; }
+  .front-mobile-nav details div { position:absolute; z-index:3; right:0; display:grid; gap:.45rem; width:max-content; padding:.7rem 1rem; background:var(--background); border:1px solid var(--border); }
+  .front-publications { grid-template-columns:1fr; }
+  .front-masthead { align-items:start; }
+}
+@media (max-width: 540px) {
+  .front-masthead { display:grid; grid-template-columns:4rem 1fr; }
+  .front-masthead > div { display:contents; }
+  .front-masthead h1 { align-self:center; }
+  .front-masthead p { grid-column:1/-1; margin:0; }
+}
