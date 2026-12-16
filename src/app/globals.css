@@ -186,7 +186,7 @@
   }
   html {
     scroll-behavior: smooth;
-    font-size: 21px;
+    font-size: clamp(21px, calc(0.6vw + 11px), 28px);
   }
 }
 

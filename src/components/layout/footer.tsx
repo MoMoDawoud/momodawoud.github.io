@@ -24,7 +24,7 @@ export function Footer() {
       {/* Gradient separator */}
       <div className="h-px bg-gradient-to-r from-transparent via-border to-transparent" />
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="flex flex-col items-center gap-5 text-center">
           {/* Collaboration CTA */}
           <p className="text-base text-foreground-secondary">
