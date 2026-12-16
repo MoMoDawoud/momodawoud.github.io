@@ -195,7 +195,7 @@ function ServiceCard({ item }: { item: ServiceItem }) {
 export function ServiceContent() {
   return (
     <div className="pt-20 pb-16">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <PageHeader
           title="Mentorship & Service"
           description="Mentoring students, building community, and professional service."

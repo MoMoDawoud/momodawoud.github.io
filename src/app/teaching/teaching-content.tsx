@@ -45,7 +45,7 @@ const courses: {
 export function TeachingContent() {
   return (
     <div className="pt-20 pb-16">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <PageHeader
           title="Teaching"
           description="Courses, teaching philosophy, and classroom experience."
