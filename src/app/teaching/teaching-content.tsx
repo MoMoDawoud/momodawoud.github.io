@@ -45,7 +45,7 @@ const courses: {
 export function TeachingContent() {
   return (
     <div className="pt-20 pb-16">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <PageHeader
           title="Teaching"
           description="Courses, teaching philosophy, and classroom experience."
@@ -60,20 +60,20 @@ export function TeachingContent() {
             {courses.map((course) => (
               <div key={course.code} className="mb-8">
                 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-1">
-                  <h3 className="font-semibold text-sm">
+                  <h3 className="font-semibold text-base">
                     <span className="font-mono">{course.code}</span>: &lsquo;{course.title}&rsquo;
                   </h3>
-                  <span className="font-mono text-xs text-foreground-tertiary">{course.semester}</span>
+                  <span className="font-mono text-sm text-foreground-tertiary">{course.semester}</span>
                 </div>
-                <p className="text-sm text-foreground-secondary mb-1">
+                <p className="text-base text-foreground-secondary mb-1">
                   {course.role} — {course.institution}
                 </p>
                 {course.instructor && (
-                  <p className="font-mono text-xs text-foreground-quaternary mb-3">
+                  <p className="font-mono text-sm text-foreground-quaternary mb-3">
                     {course.instructorLabel ?? "Instructor"}: {course.instructor}
                   </p>
                 )}
-                <ul className="space-y-1.5 text-sm text-foreground-secondary">
+                <ul className="space-y-1.5 text-base text-foreground-secondary">
                   {course.highlights.map((h, i) => (
                     <li key={i} className="pl-4 relative before:content-['–'] before:absolute before:left-0 before:text-foreground-quaternary">
                       {h}
@@ -105,7 +105,7 @@ export function TeachingContent() {
             <h2 className="font-serif text-xl font-semibold tracking-tight mb-6 pb-2 border-b border-border">
               Teaching Philosophy
             </h2>
-            <div className="space-y-4 text-sm text-foreground-secondary leading-relaxed max-w-prose">
+            <div className="space-y-4 text-base text-foreground-secondary leading-relaxed max-w-prose">
               <p>
                 I believe AI is reshaping how students learn, and teaching has to change with it. Instead of pretending students aren&apos;t using tools like ChatGPT and GitHub Copilot, I redesigned part of the course to allow AI coding assistants while holding students to a higher standard of understanding.
               </p>
@@ -119,7 +119,7 @@ export function TeachingContent() {
               <blockquote className="font-serif italic text-lg sm:text-xl text-foreground-secondary mb-4 max-w-lg mx-auto">
                 &ldquo;This is the best way to force real understanding. I wish more courses at Dartmouth did this.&rdquo;
               </blockquote>
-              <p className="font-mono text-xs text-foreground-quaternary tracking-wide">
+              <p className="font-mono text-sm text-foreground-quaternary tracking-wide">
                 — Student feedback, final oral evaluation
               </p>
             </div>
@@ -152,7 +152,7 @@ export function TeachingContent() {
 
         {/* CTA */}
         <FadeIn direction="none" delay={0.2}>
-          <div className="flex flex-col sm:flex-row items-center gap-4 text-sm">
+          <div className="flex flex-col sm:flex-row items-center gap-4 text-base">
             <a
               href="https://www.linkedin.com/posts/mohamedmostafadawod_cybersecurity-aiineducation-privacy-activity-7338998254958764035-AywP"
               target="_blank"

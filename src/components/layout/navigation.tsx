@@ -99,7 +99,7 @@ export function Navigation({ posts = [] }: { posts?: BlogSearchItem[] }) {
         )}
       >
         <nav
-          className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8"
+          className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8"
           aria-label="Main navigation"
         >
           <div className="flex items-center justify-between h-12">

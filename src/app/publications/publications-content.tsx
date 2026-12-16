@@ -72,7 +72,7 @@ function PublicationRow({ publication }: { publication: Publication }) {
           </h3>
 
           {/* Authors */}
-          <p className="font-mono text-xs text-foreground-tertiary mb-2">
+          <p className="font-mono text-sm text-foreground-tertiary mb-2">
             {publication.authors.map((author, i) => (
               <span key={author}>
                 <span
@@ -93,12 +93,12 @@ function PublicationRow({ publication }: { publication: Publication }) {
 
           {/* Venue — the one string a PC member scans for. It previously sat in
               the dim right rail, and below the link row on mobile. */}
-          <p className="text-sm text-foreground-secondary font-medium mb-2">
+          <p className="text-base text-foreground-secondary font-medium mb-2">
             {publication.shortVenue ?? publication.venue}
           </p>
 
           {/* Links row */}
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[0.7rem]">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs">
             {publication.links.paper && publication.links.paper !== "#" && (
               <a
                 href={publication.links.paper}
@@ -188,7 +188,7 @@ function PublicationRow({ publication }: { publication: Publication }) {
           </div>
 
           {publication.press && publication.press.length > 0 && (
-            <p className="mt-1.5 font-mono text-[0.7rem] text-foreground-quaternary">
+            <p className="mt-1.5 font-mono text-xs text-foreground-quaternary">
               In the news:{" "}
               {publication.press.map((item, i) => (
                 <span key={item.href}>
@@ -207,7 +207,7 @@ function PublicationRow({ publication }: { publication: Publication }) {
               {publication.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="font-mono text-[0.6rem] text-foreground-quaternary bg-muted px-2 py-0.5 rounded-full"
+                  className="font-mono text-xs text-foreground-quaternary bg-muted px-2 py-0.5 rounded-full"
                 >
                   {tag}
                 </span>
@@ -219,19 +219,19 @@ function PublicationRow({ publication }: { publication: Publication }) {
         {/* Right: type badge, year, citations */}
         <div className="flex sm:flex-col items-start sm:items-end gap-2 sm:gap-1.5 mt-2 sm:mt-0 sm:w-28 flex-shrink-0">
           <div className="flex items-center gap-1.5 flex-wrap sm:justify-end">
-            <span className={`inline-block px-1.5 py-0.5 rounded text-[0.6rem] font-mono font-medium uppercase tracking-wider ${typeBadgeColor}`}>
+            <span className={`inline-block px-1.5 py-0.5 rounded text-xs font-mono font-medium uppercase tracking-wider ${typeBadgeColor}`}>
               {publication.type}
             </span>
             {publication.status && (
-              <span className="inline-block px-1.5 py-0.5 rounded text-[0.6rem] font-mono font-medium uppercase tracking-wider border border-accent/40 text-accent">
+              <span className="inline-block px-1.5 py-0.5 rounded text-xs font-mono font-medium uppercase tracking-wider border border-accent/40 text-accent">
                 {publication.status}
               </span>
             )}
-            <span className="font-mono text-[0.65rem] text-foreground-quaternary">
+            <span className="font-mono text-xs text-foreground-quaternary">
               {publication.year}
             </span>
             {publication.citations != null && publication.citations > 0 && (
-              <span className="font-mono text-[0.6rem] text-foreground-tertiary bg-muted px-1.5 py-0.5 rounded">
+              <span className="font-mono text-xs text-foreground-tertiary bg-muted px-1.5 py-0.5 rounded">
                 {publication.citations} cited
               </span>
             )}
@@ -241,7 +241,7 @@ function PublicationRow({ publication }: { publication: Publication }) {
 
       {/* Abstract expand */}
       {showAbstract && (
-        <p className="text-sm text-foreground-secondary mt-3 pl-4 border-l-2 border-accent max-w-prose leading-relaxed">
+        <p className="text-base text-foreground-secondary mt-3 pl-4 border-l-2 border-accent max-w-prose leading-relaxed">
           {publication.abstract}
         </p>
       )}
@@ -250,17 +250,17 @@ function PublicationRow({ publication }: { publication: Publication }) {
       {showBibtex && publication.bibtex && (
         <div className="mt-3">
           <div className="flex items-center justify-between mb-1">
-            <span className="font-mono text-[0.65rem] uppercase tracking-wider text-foreground-quaternary">
+            <span className="font-mono text-xs uppercase tracking-wider text-foreground-quaternary">
               BibTeX
             </span>
             <button
               onClick={copyBibtex}
-              className="font-mono text-[0.65rem] text-foreground-quaternary hover:text-foreground transition-colors duration-150"
+              className="font-mono text-xs text-foreground-quaternary hover:text-foreground transition-colors duration-150"
             >
               {copied ? "Copied" : "Copy"}
             </button>
           </div>
-          <pre className="font-mono text-[0.7rem] leading-relaxed bg-muted rounded-lg p-3 overflow-x-auto text-foreground-secondary">
+          <pre className="font-mono text-xs leading-relaxed bg-muted rounded-lg p-3 overflow-x-auto text-foreground-secondary">
             {publication.bibtex}
           </pre>
         </div>
@@ -326,20 +326,20 @@ export function PublicationsContent() {
 
   return (
     <div className="pt-20 pb-16">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <PageHeader title="Publications" />
 
         {/* Toggle + count */}
         <FadeIn direction="none">
           <div className="flex items-center justify-between mb-8">
-            <p className="font-mono text-xs text-foreground-tertiary" aria-live="polite">
+            <p className="font-mono text-sm text-foreground-tertiary" aria-live="polite">
               {filteredPublications.length} of {publications.length} publications
               <span className="text-foreground-quaternary">
                 {" "}
                 &middot; 2021&ndash;2026
               </span>
             </p>
-            <div className="flex gap-1 font-mono text-xs">
+            <div className="flex gap-1 font-mono text-sm">
               <button
                 onClick={() => setShowSelected(false)}
                 className={`px-3 py-1.5 min-h-[36px] rounded transition-colors duration-150 ${
@@ -375,7 +375,7 @@ export function PublicationsContent() {
                 placeholder="Search..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-6 pr-2 py-1.5 text-sm bg-transparent border-b border-border focus:border-accent outline-none font-mono placeholder:text-foreground-quaternary transition-colors"
+                className="w-full pl-6 pr-2 py-1.5 text-base bg-transparent border-b border-border focus:border-accent outline-none font-mono placeholder:text-foreground-quaternary transition-colors"
                 aria-label="Search publications"
               />
             </div>
@@ -384,7 +384,7 @@ export function PublicationsContent() {
             <select
               value={selectedYear || ""}
               onChange={(e) => setSelectedYear(e.target.value || null)}
-              className="px-2 py-2 text-sm font-mono bg-transparent border border-border rounded text-foreground-secondary focus:ring-1 focus:ring-accent"
+              className="px-2 py-2 text-base font-mono bg-transparent border border-border rounded text-foreground-secondary focus:ring-1 focus:ring-accent"
               aria-label="Filter by year"
             >
               <option value="">Year</option>
@@ -399,7 +399,7 @@ export function PublicationsContent() {
             <select
               value={selectedType}
               onChange={(e) => setSelectedType(e.target.value)}
-              className="px-2 py-2 text-sm font-mono bg-transparent border border-border rounded text-foreground-secondary focus:ring-1 focus:ring-accent"
+              className="px-2 py-2 text-base font-mono bg-transparent border border-border rounded text-foreground-secondary focus:ring-1 focus:ring-accent"
               aria-label="Filter by type"
             >
               <option value="all">Type</option>
@@ -412,7 +412,7 @@ export function PublicationsContent() {
             {hasFilters && (
               <button
                 onClick={clearFilters}
-                className="text-xs text-foreground-quaternary hover:text-foreground transition-colors font-mono"
+                className="text-sm text-foreground-quaternary hover:text-foreground transition-colors font-mono"
               >
                 Clear
               </button>
@@ -437,12 +437,12 @@ export function PublicationsContent() {
             ))
           ) : (
             <div className="text-center py-16">
-              <p className="text-foreground-tertiary text-sm">
+              <p className="text-foreground-tertiary text-base">
                 No publications found matching your criteria.
               </p>
               <button
                 onClick={clearFilters}
-                className="mt-2 text-sm text-accent hover:underline"
+                className="mt-2 text-base text-accent hover:underline"
               >
                 Clear all filters
               </button>

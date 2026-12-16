@@ -76,11 +76,11 @@ export default async function BlogPostPage({ params }: PageProps) {
 
   return (
     <div className="pt-24 pb-20">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Back link */}
         <Link
           href="/blog"
-          className="inline-flex items-center gap-1 text-sm text-foreground-tertiary hover:text-foreground transition-colors duration-150 mb-8"
+          className="inline-flex items-center gap-1 text-base text-foreground-tertiary hover:text-foreground transition-colors duration-150 mb-8"
         >
           <span aria-hidden>&larr;</span> Back to blog
         </Link>
@@ -90,12 +90,12 @@ export default async function BlogPostPage({ params }: PageProps) {
           <h1 className="font-serif text-3xl sm:text-4xl font-semibold tracking-tight mb-3">
             {post.title}
           </h1>
-          <div className="flex flex-wrap items-center gap-3 text-sm">
-            <span className="font-mono text-xs text-foreground-quaternary tabular-nums">
+          <div className="flex flex-wrap items-center gap-3 text-base">
+            <span className="font-mono text-sm text-foreground-quaternary tabular-nums">
               {formattedDate}
             </span>
             <span className="text-foreground-quaternary">·</span>
-            <span className="font-mono text-xs text-foreground-quaternary">
+            <span className="font-mono text-sm text-foreground-quaternary">
               {post.readingTime} min read
             </span>
           </div>
@@ -103,7 +103,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             {post.tags.map((tag) => (
               <span
                 key={tag}
-                className="text-[0.65rem] font-mono text-foreground-quaternary bg-muted px-2 py-0.5 rounded-full"
+                className="text-xs font-mono text-foreground-quaternary bg-muted px-2 py-0.5 rounded-full"
               >
                 {tag}
               </span>
@@ -124,10 +124,10 @@ export default async function BlogPostPage({ params }: PageProps) {
               href={`/blog/${older.slug}`}
               className="group block p-4 rounded-lg border border-border hover:border-accent/30 hover:bg-accent-subtle transition-colors duration-150"
             >
-              <span className="font-mono text-[0.65rem] uppercase tracking-wider text-foreground-quaternary">
+              <span className="font-mono text-xs uppercase tracking-wider text-foreground-quaternary">
                 Older
               </span>
-              <span className="block text-sm font-medium mt-1 group-hover:text-accent transition-colors duration-150">
+              <span className="block text-base font-medium mt-1 group-hover:text-accent transition-colors duration-150">
                 {older.title}
               </span>
             </Link>
@@ -139,17 +139,17 @@ export default async function BlogPostPage({ params }: PageProps) {
               href={`/blog/${newer.slug}`}
               className="group block p-4 rounded-lg border border-border hover:border-accent/30 hover:bg-accent-subtle transition-colors duration-150 sm:text-right"
             >
-              <span className="font-mono text-[0.65rem] uppercase tracking-wider text-foreground-quaternary">
+              <span className="font-mono text-xs uppercase tracking-wider text-foreground-quaternary">
                 Newer
               </span>
-              <span className="block text-sm font-medium mt-1 group-hover:text-accent transition-colors duration-150">
+              <span className="block text-base font-medium mt-1 group-hover:text-accent transition-colors duration-150">
                 {newer.title}
               </span>
             </Link>
           )}
         </nav>
 
-        <p className="mt-10 text-sm text-foreground-tertiary">
+        <p className="mt-10 text-base text-foreground-tertiary">
           Applying to PhD programs, or thinking about it?{" "}
           <Link href="/service#mentorship" className="link-accent">
             I mentor a cohort each cycle

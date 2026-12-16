@@ -280,7 +280,7 @@ hr,
    ═══════════════════════════════════════════ */
 .mono-label {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.85rem;
   line-height: 1.4;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -363,7 +363,7 @@ hr,
    PROSE — Blog typography
    ═══════════════════════════════════════════ */
 .prose {
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   line-height: 1.75;
   color: var(--foreground-secondary);
   /* ch, not px: font-relative, so it survives another root font-size change. */

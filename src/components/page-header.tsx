@@ -18,7 +18,7 @@ export function PageHeader({ title, description, children }: PageHeaderProps) {
         </h1>
         <div className="w-8 h-0.5 bg-accent rounded-full mb-4" />
         {description && (
-          <p className="text-foreground-secondary max-w-xl leading-relaxed">
+          <p className="text-foreground-secondary max-w-3xl leading-relaxed">
             {description}
           </p>
         )}

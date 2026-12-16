@@ -54,7 +54,7 @@ export function BlogContent({ posts }: { posts: PostSummary[] }) {
 
   return (
     <div className="pt-24 pb-20">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <PageHeader title="Blog" />
 
 
@@ -63,13 +63,13 @@ export function BlogContent({ posts }: { posts: PostSummary[] }) {
             const meta = (
               <>
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-1.5">
-                  <span className="font-mono text-xs text-foreground-quaternary tabular-nums">
+                  <span className="font-mono text-sm text-foreground-quaternary tabular-nums">
                     {formatPostDate(entry.date, "short")}
                   </span>
                   {entry.readingTime != null && (
                     <>
                       <span className="text-foreground-quaternary">·</span>
-                      <span className="font-mono text-xs text-foreground-quaternary">
+                      <span className="font-mono text-sm text-foreground-quaternary">
                         {entry.readingTime} min read
                       </span>
                     </>
@@ -77,7 +77,7 @@ export function BlogContent({ posts }: { posts: PostSummary[] }) {
                   {entry.external && (
                     <>
                       <span className="text-foreground-quaternary">·</span>
-                      <span className="font-mono text-[0.65rem] uppercase tracking-wider text-accent">
+                      <span className="font-mono text-xs uppercase tracking-wider text-accent">
                         Substack
                       </span>
                     </>
@@ -87,7 +87,7 @@ export function BlogContent({ posts }: { posts: PostSummary[] }) {
                   {entry.title}
                 </h2>
                 {entry.description && (
-                  <p className="text-sm text-foreground-tertiary leading-relaxed">
+                  <p className="text-base text-foreground-tertiary leading-relaxed">
                     {entry.description}
                   </p>
                 )}
@@ -116,7 +116,7 @@ export function BlogContent({ posts }: { posts: PostSummary[] }) {
         </StaggerChildren>
 
         {entries.length === 0 && (
-          <p className="text-foreground-tertiary text-sm py-12 text-center">
+          <p className="text-foreground-tertiary text-base py-12 text-center">
             No posts found.
           </p>
         )}

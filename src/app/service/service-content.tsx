@@ -149,7 +149,7 @@ function ServiceCard({ item }: { item: ServiceItem }) {
   return (
     <div className="border border-border rounded-lg p-4">
       <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-1">
-        <h3 className="text-sm font-medium text-foreground">
+        <h3 className="text-base font-medium text-foreground">
           {item.link ? (
             <a
               href={item.link}
@@ -163,13 +163,13 @@ function ServiceCard({ item }: { item: ServiceItem }) {
             item.role
           )}
         </h3>
-        <span className="font-mono text-xs text-foreground-quaternary shrink-0">
+        <span className="font-mono text-sm text-foreground-quaternary shrink-0">
           {item.year}
         </span>
       </div>
-      <p className="text-xs text-foreground-tertiary">{item.org}</p>
+      <p className="text-sm text-foreground-tertiary">{item.org}</p>
       {item.description && (
-        <p className="mt-2 text-xs text-foreground-secondary leading-relaxed">
+        <p className="mt-2 text-sm text-foreground-secondary leading-relaxed">
           {item.description}
         </p>
       )}
@@ -179,12 +179,12 @@ function ServiceCard({ item }: { item: ServiceItem }) {
             href={item.blogLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="link-accent text-xs mt-2 inline-block"
+            className="link-accent text-sm mt-2 inline-block"
           >
             Read the full story &rarr;
           </a>
         ) : (
-          <Link href={item.blogLink} className="link-accent text-xs mt-2 inline-block">
+          <Link href={item.blogLink} className="link-accent text-sm mt-2 inline-block">
             Read the full story &rarr;
           </Link>
         ))}
@@ -195,7 +195,7 @@ function ServiceCard({ item }: { item: ServiceItem }) {
 export function ServiceContent() {
   return (
     <div className="pt-20 pb-16">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <PageHeader
           title="Mentorship & Service"
           description="Mentoring students, building community, and professional service."
@@ -207,7 +207,7 @@ export function ServiceContent() {
             <h2 className="font-serif text-xl font-semibold tracking-tight mb-6 pb-2 border-b border-border">
               Mentorship
             </h2>
-            <div className="space-y-4 text-sm text-foreground-secondary leading-relaxed max-w-[68ch]">
+            <div className="space-y-4 text-base text-foreground-secondary leading-relaxed max-w-[68ch]">
               <p>
                 I&rsquo;ve had the opportunity to work with a variety of talented students: some
                 through the graduate application mentoring I run each cycle, and others through
@@ -224,11 +224,11 @@ export function ServiceContent() {
             {/* The only route to apply used to be a lnkd.in shortlink buried
                 mid-paragraph in a blog post. This is the underlying form. */}
             <div className="mt-6 rounded-lg border border-accent/30 bg-accent-subtle p-4 max-w-[68ch]">
-              <p className="text-sm text-foreground-secondary leading-relaxed mb-3">
+              <p className="text-base text-foreground-secondary leading-relaxed mb-3">
                 Applying this cycle to graduate programs in Computer Science or a related field, and
                 think I might be able to help?
               </p>
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-sm">
                 <a
                   href="https://forms.gle/vv5HXf15Fu3ZthQr5"
                   target="_blank"
@@ -261,11 +261,11 @@ export function ServiceContent() {
                   className="py-3 border-t border-border first:border-t-0 sm:[&:nth-child(2)]:border-t-0"
                 >
                   <div className="flex items-baseline justify-between gap-3">
-                    <span className="text-sm font-medium text-foreground">
+                    <span className="text-base font-medium text-foreground">
                       {mentee.name}
                     </span>
                     {mentee.links && mentee.links.length > 0 && (
-                      <span className="flex gap-2 font-mono text-[0.65rem] flex-shrink-0">
+                      <span className="flex gap-2 font-mono text-xs flex-shrink-0">
                         {mentee.links.map((l) => (
                           <a
                             key={l.href}
@@ -280,11 +280,11 @@ export function ServiceContent() {
                       </span>
                     )}
                   </div>
-                  <p className="text-xs text-foreground-tertiary mt-0.5">
+                  <p className="text-sm text-foreground-tertiary mt-0.5">
                     {[mentee.role, mentee.institution].filter(Boolean).join(", ")}
                   </p>
                   {mentee.now && (
-                    <p className="text-xs text-accent mt-0.5">Now: {mentee.now}</p>
+                    <p className="text-sm text-accent mt-0.5">Now: {mentee.now}</p>
                   )}
                 </li>
               ))}

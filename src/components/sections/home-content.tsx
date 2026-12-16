@@ -102,7 +102,7 @@ function SectionHeading({ title, href, id }: { title: string; href?: string; id?
       {href && (
         <Link
           href={href}
-          className="text-xs font-mono text-foreground-tertiary hover:text-accent transition-colors duration-150 flex items-center gap-1"
+          className="text-sm font-mono text-foreground-tertiary hover:text-accent transition-colors duration-150 flex items-center gap-1"
         >
           View all <ArrowRight className="h-3 w-3" />
         </Link>
@@ -129,7 +129,7 @@ export function HomeContent({ recentPosts = [] }: { recentPosts?: RecentPost[] }
 
   return (
     <div className="pt-16 pb-20">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* ═══════════════════════════════════════
             PROFILE
@@ -157,7 +157,7 @@ export function HomeContent({ recentPosts = [] }: { recentPosts?: RecentPost[] }
               </h1>
 
               {/* Affiliation badge */}
-              <p className="font-mono text-xs text-foreground-quaternary tracking-wide mb-2">
+              <p className="font-mono text-sm text-foreground-quaternary tracking-wide mb-2">
                 <span className="inline-block w-1.5 h-1.5 rounded-full bg-accent mr-1.5 align-middle" />
                 PhD Student · UC Santa Cruz
               </p>
@@ -202,7 +202,7 @@ export function HomeContent({ recentPosts = [] }: { recentPosts?: RecentPost[] }
               </div>
 
               {/* Social links — moved up into bio */}
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 mt-4 text-sm justify-center sm:justify-start">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 mt-4 text-base justify-center sm:justify-start">
                 <a href={siteConfig.social.googleScholar} target="_blank" rel="noopener noreferrer" className="gradient-link text-foreground-tertiary">
                   Scholar
                 </a>
@@ -252,7 +252,7 @@ export function HomeContent({ recentPosts = [] }: { recentPosts?: RecentPost[] }
             {news.length > 4 && (
               <button
                 onClick={() => setShowAllNews(!showAllNews)}
-                className="mt-3 text-sm gradient-link font-medium"
+                className="mt-3 text-base gradient-link font-medium"
                 aria-expanded={showAllNews}
                 aria-label={showAllNews ? "Show fewer news items" : "Show all news items"}
               >
@@ -278,21 +278,21 @@ export function HomeContent({ recentPosts = [] }: { recentPosts?: RecentPost[] }
                     <h3 className="text-base font-semibold leading-snug">
                       {project.title}
                     </h3>
-                    <span className="font-mono text-[0.6rem] uppercase tracking-wider text-accent border border-accent/40 rounded px-1.5 py-0.5 flex-shrink-0">
+                    <span className="font-mono text-xs uppercase tracking-wider text-accent border border-accent/40 rounded px-1.5 py-0.5 flex-shrink-0">
                       {project.status}
                     </span>
                   </div>
-                  <p className="text-xs text-foreground-tertiary leading-relaxed mb-2">
+                  <p className="text-sm text-foreground-tertiary leading-relaxed mb-2">
                     {highlightName(project.authors.join(", "))}
                   </p>
-                  <p className="text-xs text-foreground-secondary leading-relaxed mb-3">
+                  <p className="text-sm text-foreground-secondary leading-relaxed mb-3">
                     {project.description}
                   </p>
                   <div className="flex flex-wrap gap-1.5">
                     {project.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="font-mono text-[0.6rem] text-foreground-quaternary bg-muted px-2 py-0.5 rounded-full"
+                        className="font-mono text-xs text-foreground-quaternary bg-muted px-2 py-0.5 rounded-full"
                       >
                         {tag}
                       </span>
@@ -339,7 +339,7 @@ export function HomeContent({ recentPosts = [] }: { recentPosts?: RecentPost[] }
 
                   {/* Text content */}
                   <div className="flex-1 min-w-0">
-                    <span className="font-mono text-xs text-foreground-quaternary tabular-nums">
+                    <span className="font-mono text-sm text-foreground-quaternary tabular-nums">
                       {pub.year}
                     </span>
                     <h3 className="text-base font-semibold leading-snug mb-1">
@@ -352,21 +352,21 @@ export function HomeContent({ recentPosts = [] }: { recentPosts?: RecentPost[] }
                         {pub.title}
                       </a>
                     </h3>
-                    <p className="text-xs text-foreground-tertiary leading-relaxed mb-1">
+                    <p className="text-sm text-foreground-tertiary leading-relaxed mb-1">
                       {highlightName(pub.authors.join(', '))}
                     </p>
-                    <p className="text-xs italic text-foreground-quaternary mb-2">
+                    <p className="text-sm italic text-foreground-quaternary mb-2">
                       {pub.shortVenue ?? pub.venue}
                       {pub.status && (
-                        <span className="not-italic font-mono uppercase tracking-wider text-[0.6rem] text-accent ml-2">
+                        <span className="not-italic font-mono uppercase tracking-wider text-xs text-accent ml-2">
                           {pub.status}
                         </span>
                       )}
                     </p>
-                    <p className="text-xs text-foreground-secondary leading-relaxed mb-2">
+                    <p className="text-sm text-foreground-secondary leading-relaxed mb-2">
                       {pub.summary ?? pub.abstract}
                     </p>
-                    <div className="flex flex-wrap gap-x-3 text-xs font-mono">
+                    <div className="flex flex-wrap gap-x-3 text-sm font-mono">
                       <a
                         href={pub.links.paper}
                         target="_blank"
@@ -429,13 +429,13 @@ export function HomeContent({ recentPosts = [] }: { recentPosts?: RecentPost[] }
                   const body = (
                     <>
                       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-1">
-                        <span className="font-mono text-xs text-foreground-quaternary tabular-nums">
+                        <span className="font-mono text-sm text-foreground-quaternary tabular-nums">
                           {formatPostDate(post.date, "short")}
                         </span>
                         {post.readingTime != null && (
                           <>
                             <span className="text-foreground-quaternary">·</span>
-                            <span className="font-mono text-xs text-foreground-quaternary">
+                            <span className="font-mono text-sm text-foreground-quaternary">
                               {post.readingTime} min read
                             </span>
                           </>
@@ -443,17 +443,17 @@ export function HomeContent({ recentPosts = [] }: { recentPosts?: RecentPost[] }
                         {post.external && (
                           <>
                             <span className="text-foreground-quaternary">·</span>
-                            <span className="font-mono text-[0.6rem] uppercase tracking-wider text-accent">
+                            <span className="font-mono text-xs uppercase tracking-wider text-accent">
                               Substack
                             </span>
                           </>
                         )}
                       </div>
-                      <h3 className="text-sm font-semibold leading-snug group-hover:text-accent transition-colors duration-150">
+                      <h3 className="text-base font-semibold leading-snug group-hover:text-accent transition-colors duration-150">
                         {post.title}
                       </h3>
                       {post.description && (
-                        <p className="text-xs text-foreground-tertiary leading-relaxed mt-1">
+                        <p className="text-sm text-foreground-tertiary leading-relaxed mt-1">
                           {post.description}
                         </p>
                       )}
@@ -492,12 +492,12 @@ export function HomeContent({ recentPosts = [] }: { recentPosts?: RecentPost[] }
             <h2 id="section-collaborate" className="text-xl font-bold tracking-tight mb-3">
               Let&apos;s Collaborate
             </h2>
-            <p className="text-sm text-foreground-secondary leading-relaxed mb-5 max-w-xl">
+            <p className="text-base text-foreground-secondary leading-relaxed mb-5 max-w-xl">
               I welcome research collaborations and enjoy mentoring students finding their path. If something here resonated, I&apos;d love to connect.
             </p>
             <a
               href={`mailto:${siteConfig.email}`}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-border hover:border-accent/30 text-sm font-medium transition-colors duration-150 hover:bg-accent-subtle"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-border hover:border-accent/30 text-base font-medium transition-colors duration-150 hover:bg-accent-subtle"
             >
               Get in touch <ArrowRight className="h-3.5 w-3.5" />
             </a>

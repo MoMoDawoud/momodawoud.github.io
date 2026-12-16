@@ -24,10 +24,10 @@ export function Footer() {
       {/* Gradient separator */}
       <div className="h-px bg-gradient-to-r from-transparent via-border to-transparent" />
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="flex flex-col items-center gap-5 text-center">
           {/* Collaboration CTA */}
-          <p className="text-sm text-foreground-secondary">
+          <p className="text-base text-foreground-secondary">
             Open to collaboration.{" "}
             <a href={`mailto:${siteConfig.email}`} className="gradient-link">
               Get in touch
@@ -38,7 +38,7 @@ export function Footer() {
           {/* Site navigation — /cv and /service are otherwise only reachable
               from the top bar. */}
           <nav
-            className="flex flex-wrap justify-center gap-x-3 gap-y-1 font-mono text-xs"
+            className="flex flex-wrap justify-center gap-x-3 gap-y-1 font-mono text-sm"
             aria-label="Site sections"
           >
             {siteLinks.map((link, i) => (
@@ -58,7 +58,7 @@ export function Footer() {
 
           {/* Social links — text only */}
           <nav
-            className="flex flex-wrap justify-center gap-x-3 gap-y-2 font-mono text-xs"
+            className="flex flex-wrap justify-center gap-x-3 gap-y-2 font-mono text-sm"
             aria-label="Social links"
           >
             {socialLinks.map((link, i) => (
@@ -79,12 +79,12 @@ export function Footer() {
           </nav>
 
           {/* Identity line */}
-          <p className="font-mono text-[0.65rem] text-foreground-quaternary tracking-wider uppercase">
+          <p className="font-mono text-xs text-foreground-quaternary tracking-wider uppercase">
             Mohamed Dawoud · UC Santa Cruz · {year}
           </p>
 
           {/* Template credit */}
-          <p className="text-xs text-foreground-quaternary leading-relaxed max-w-md">
+          <p className="text-sm text-foreground-quaternary leading-relaxed max-w-md">
             Built by{" "}
             <a href="https://momodawoud.github.io" className="text-foreground-tertiary hover:text-accent transition-colors duration-150">
               Mohamed Moustafa Dawoud
