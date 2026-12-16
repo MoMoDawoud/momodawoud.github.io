@@ -104,6 +104,7 @@ export const publications: Publication[] = [
       { outlet: "The Primary", href: "https://theprimary.com/ai-tech/2026-12-15/commercial-tracking-cookies-california-privacy-law" },
       { outlet: "All About Cookies", href: "https://allaboutcookies.org/global-privacy-control-website-tracking" },
       { outlet: "Tech Xplore", href: "https://techxplore.com/news/2026-12-california-privacy-law-website-fine.html" },
+      { outlet: "TechRepublic", href: "https://www.techrepublic.com/article/news-safari-global-privacy-control/" },
     ],
     citations: 0,
     selected: true,
