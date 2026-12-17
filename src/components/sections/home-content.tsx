@@ -190,7 +190,7 @@ export function HomeContent({ recentPosts = [] }: { recentPosts?: RecentPost[] }
               </p>
 
 
-              <div className="space-y-4 max-w-[68ch] text-base text-foreground-secondary leading-relaxed text-left">
+              <div className="space-y-4 max-w-[90ch] text-base text-foreground-secondary leading-relaxed text-left">
                 <p>
                   I’m a PhD student in Computer Science and Engineering at{" "}
                   <a href="https://www.ucsc.edu" target="_blank" rel="noopener noreferrer" className="gradient-link">
@@ -230,7 +230,7 @@ export function HomeContent({ recentPosts = [] }: { recentPosts?: RecentPost[] }
 
               {/* Press: one compact line, outlets come from publications.ts */}
               {privauditPress.length > 0 && (
-                <p className="mt-5 max-w-[68ch] text-sm text-foreground-tertiary leading-relaxed text-left">
+                <p className="mt-5 max-w-[90ch] text-sm text-foreground-tertiary leading-relaxed text-left">
                   <span className="font-mono uppercase tracking-wider text-xs text-accent mr-2">In the news</span>
                   {privauditPress.map((p, i) => (
                     <span key={p.href}>
