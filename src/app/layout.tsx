@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Geist_Mono, Source_Serif_4 } from "next/font/google";
+import { Inter, Geist_Mono, Source_Serif_4, Bricolage_Grotesque, Aref_Ruqaa } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Navigation } from "@/components/layout/navigation";
 import { getAllPosts } from "@/lib/blog";
@@ -19,6 +19,18 @@ const inter = Inter({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+});
+
+const display = Bricolage_Grotesque({
+  variable: "--font-display",
+  subsets: ["latin"],
+  weight: ["800"],
+});
+
+const arabic = Aref_Ruqaa({
+  variable: "--font-arabic",
+  subsets: ["arabic"],
+  weight: ["700"],
 });
 
 const sourceSerif = Source_Serif_4({
@@ -109,7 +121,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${inter.variable} ${geistMono.variable} ${sourceSerif.variable} font-sans antialiased`}
+        className={`${inter.variable} ${geistMono.variable} ${sourceSerif.variable} ${display.variable} ${arabic.variable} font-sans antialiased`}
       >
         <PersonJsonLd />
         <ThemeProvider

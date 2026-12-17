@@ -171,14 +171,25 @@ export function HomeContent({ recentPosts = [] }: { recentPosts?: RecentPost[] }
             {/* Profile photo with 3D tilt */}
             <div className="flex-shrink-0">
               <div className="group/photo w-52 h-52 sm:w-72 sm:h-72 rounded-2xl overflow-hidden ring-1 ring-border hover:ring-2 hover:ring-accent/60 transition-all duration-300 shadow-[0_8px_30px_rgba(15,23,42,0.10)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.45)]">
-                <Image
-                  src="/profile_pic.jpeg"
-                  alt={siteConfig.name}
-                  width={288}
-                  height={288}
-                  className="object-cover w-full h-full transition-transform duration-500 ease-out group-hover/photo:scale-[1.04]"
-                  priority
-                />
+                {/* Teal duotone at rest; the colour photo fades in on hover. */}
+                <div className="relative w-full h-full transition-transform duration-500 ease-out group-hover/photo:scale-[1.04]">
+                  <Image
+                    src="/profile_duotone.jpg"
+                    alt={siteConfig.name}
+                    width={288}
+                    height={288}
+                    className="object-cover w-full h-full"
+                    priority
+                  />
+                  <Image
+                    src="/profile_pic.jpeg"
+                    alt=""
+                    aria-hidden="true"
+                    width={288}
+                    height={288}
+                    className="absolute inset-0 object-cover w-full h-full opacity-0 group-hover/photo:opacity-100 transition-opacity duration-500"
+                  />
+                </div>
               </div>
 
               {/* Profile links sit under the photo, the way most academic
@@ -211,9 +222,16 @@ export function HomeContent({ recentPosts = [] }: { recentPosts?: RecentPost[] }
 
             {/* Bio */}
             <div className="text-center sm:text-left">
-              <h1 className="text-3xl sm:text-4xl font-bold tracking-tight leading-tight mb-2">
+              <h1 className="font-[family-name:var(--font-display)] text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.05] mb-1">
                 {siteConfig.name}
               </h1>
+              <p
+                lang="ar"
+                dir="rtl"
+                className="font-[family-name:var(--font-arabic)] text-3xl sm:text-4xl text-accent leading-snug mb-3 text-center sm:text-left"
+              >
+                محمد مصطفى داود
+              </p>
 
               {/* Affiliation badge */}
               <p className="font-mono text-sm text-accent tracking-wide mb-5">
