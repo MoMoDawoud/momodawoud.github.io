@@ -328,7 +328,7 @@ export function PublicationsContent() {
               {filteredPublications.length} of {publications.length} publications
               <span className="text-foreground-quaternary">
                 {" "}
-                &middot; 2021&ndash;2026
+                &middot; {publicationYears[publicationYears.length - 1]}&ndash;{publicationYears[0]}
               </span>
             </p>
             <div className="flex gap-1 font-mono text-sm">
