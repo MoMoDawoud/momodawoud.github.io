@@ -18,7 +18,18 @@ export function PersonJsonLd() {
         name: siteConfig.department,
       },
     },
+    worksFor: [
+      {
+        "@type": "GovernmentOrganization",
+        name: "California Privacy Protection Agency",
+        url: "https://cppa.ca.gov",
+      },
+    ],
     alumniOf: [
+      {
+        "@type": "EducationalOrganization",
+        name: "University of California, Santa Cruz",
+      },
       {
         "@type": "EducationalOrganization",
         name: "German International University, Cairo",

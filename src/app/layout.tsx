@@ -37,10 +37,10 @@ export const metadata: Metadata = {
     template: "%s | Mohamed Moustafa Dawoud",
   },
   description:
-    "PhD Student in Computer Science & Engineering at UC Santa Cruz.",
+    "PhD student at UC Santa Cruz and Research Technologist at the California Privacy Protection Agency, researching AI safety, privacy, and governance and building tools to audit privacy law in practice.",
   keywords: [
     "Mohamed Moustafa Dawoud",
-    "Mohamed Moustafa Dawoud",
+    "Mohamed Dawoud",
     "Security Research",
     "Privacy",
     "PhD Student",
@@ -49,6 +49,12 @@ export const metadata: Metadata = {
     "Computer Science",
     "Human-Centered Security",
     "AI Governance",
+    "AI Safety",
+    "CCPA",
+    "Privacy Auditing",
+    "Internet Measurement",
+    "Deepfakes",
+    "California Privacy Protection Agency",
   ],
   authors: [{ name: "Mohamed Moustafa Dawoud" }],
   creator: "Mohamed Moustafa Dawoud",
@@ -62,7 +68,7 @@ export const metadata: Metadata = {
     url: "https://momodawoud.github.io",
     title: "Mohamed Moustafa Dawoud | PhD Student at UC Santa Cruz",
     description:
-      "PhD Student in Computer Science & Engineering at UC Santa Cruz.",
+      "PhD student at UC Santa Cruz and Research Technologist at the California Privacy Protection Agency, researching AI safety, privacy, and governance and building tools to audit privacy law in practice.",
     siteName: "Mohamed Moustafa Dawoud",
     images: [
       {
@@ -77,7 +83,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Mohamed Moustafa Dawoud | PhD Student at UC Santa Cruz",
     description:
-      "PhD Student in Computer Science & Engineering at UC Santa Cruz.",
+      "PhD student at UC Santa Cruz and Research Technologist at the California Privacy Protection Agency, researching AI safety, privacy, and governance and building tools to audit privacy law in practice.",
     creator: "@mohameddawoud",
     images: ["/og-card.png"],
   },

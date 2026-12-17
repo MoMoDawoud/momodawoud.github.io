@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getAllPosts } from "@/lib/blog";
+import { publications } from "@/data/publications";
 
 export const dynamic = "force-static";
 
@@ -18,8 +19,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/service`, lastModified: BUILT, changeFrequency: "monthly", priority: 0.7 },
   ];
 
-  const files: MetadataRoute.Sitemap = [
-  ];
+  const files: MetadataRoute.Sitemap = publications.map((pub) => ({
+    url: `${BASE_URL}/publications/${pub.id}`,
+    lastModified: BUILT,
+    changeFrequency: "monthly",
+    priority: 0.8,
+  }));
 
   const posts = getAllPosts();
   const blogPages: MetadataRoute.Sitemap = posts.map((post) => ({

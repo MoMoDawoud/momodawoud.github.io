@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { Search, ChevronDown, ChevronUp } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { FadeIn } from "@/components/animations/fade-in";
@@ -57,18 +58,9 @@ function PublicationRow({ publication }: { publication: Publication }) {
         {/* Middle: title + authors + links */}
         <div className="flex-1 min-w-0">
           <h3 className="font-serif text-base font-medium leading-snug mb-1.5">
-            {publication.links.paper && publication.links.paper !== "#" ? (
-              <a
-                href={publication.links.paper}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="link-subtle"
-              >
-                {publication.title}
-              </a>
-            ) : (
-              publication.title
-            )}
+            <Link href={`/publications/${publication.id}`} className="link-subtle">
+              {publication.title}
+            </Link>
           </h3>
 
           {/* Authors */}
