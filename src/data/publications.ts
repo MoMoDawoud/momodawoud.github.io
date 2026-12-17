@@ -12,6 +12,8 @@ export interface Publication {
   summary?: string;
   tags: string[];
   image?: string;
+  /** Full-size figure for the paper's own page, when `image` is padded for thumbnails. */
+  figure?: string;
   links: {
     paper?: string;
     pdf?: string;
@@ -92,6 +94,7 @@ export const publications: Publication[] = [
       "Intelligent Measurements",
     ],
     image: "/publications/privaudit-ccpa.png",
+    figure: "/publications/privaudit-ccpa-figure.png",
     links: {
       paper: "https://dl.acm.org/doi/10.1145/3830454.3846679",
       pdf: "https://arxiv.org/pdf/2609.09697",

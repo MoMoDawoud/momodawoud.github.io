@@ -163,7 +163,7 @@ export function HomeContent({ recentPosts = [] }: { recentPosts?: RecentPost[] }
               </p>
 
 
-              <div className="space-y-3 max-w-[68ch] text-base text-foreground-secondary leading-relaxed">
+              <div className="space-y-3 max-w-[68ch] text-base text-foreground-secondary leading-relaxed text-left">
                 <p>
                   I’m a PhD student in Computer Science and Engineering at{" "}
                   <a href="https://www.ucsc.edu" target="_blank" rel="noopener noreferrer" className="gradient-link">
@@ -227,6 +227,24 @@ export function HomeContent({ recentPosts = [] }: { recentPosts?: RecentPost[] }
                   Email
                 </a>
               </div>
+
+              {/* Press: one compact line, outlets come from publications.ts */}
+              {privauditPress.length > 0 && (
+                <p className="mt-3 text-sm text-foreground-tertiary leading-relaxed text-center sm:text-left">
+                  <span className="font-mono uppercase tracking-wider text-xs text-accent mr-2">In the news</span>
+                  {privauditPress.map((p, i) => (
+                    <span key={p.href}>
+                      {i > 0 && <span className="text-foreground-quaternary"> · </span>}
+                      <a href={p.href} target="_blank" rel="noopener noreferrer" className="gradient-link">
+                        {p.outlet}
+                      </a>
+                    </span>
+                  ))}
+                  <span className="text-foreground-quaternary"> (</span>
+                  <Link href="/publications/privaudit-ccpa-2026" className="gradient-link">PrivAudit</Link>
+                  <span className="text-foreground-quaternary">)</span>
+                </p>
+              )}
             </div>
           </section>
         </FadeIn>
@@ -274,8 +292,8 @@ export function HomeContent({ recentPosts = [] }: { recentPosts?: RecentPost[] }
                   key={project.title}
                   className="p-4 rounded-xl border border-border"
                 >
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 mb-1">
-                    <h3 className="text-base font-semibold leading-snug">
+                  <div className="flex items-start justify-between gap-x-4 mb-1">
+                    <h3 className="text-base font-semibold leading-snug flex-1 min-w-0">
                       {project.title}
                     </h3>
                     <span className="font-mono text-xs uppercase tracking-wider text-accent border border-accent/40 rounded px-1.5 py-0.5 flex-shrink-0">

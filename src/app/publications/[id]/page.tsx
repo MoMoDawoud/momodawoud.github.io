@@ -134,9 +134,9 @@ export default async function PublicationPage({ params }: PageProps) {
           </div>
         )}
 
-        {pub.image && (
-          <div className="relative w-full aspect-[16/9] rounded-xl border border-border overflow-hidden bg-muted mb-8">
-            <Image src={pub.image} alt={`Figure from ${pub.title}`} fill className="object-contain" sizes="(max-width: 896px) 100vw, 896px" />
+        {(pub.figure ?? pub.image) && (
+          <div className="rounded-xl border border-border overflow-hidden bg-white p-3 mb-8">
+            <Image src={(pub.figure ?? pub.image)!} alt={`Figure from ${pub.title}`} width={1600} height={900} className="w-full h-auto" sizes="(max-width: 896px) 100vw, 896px" />
           </div>
         )}
 
@@ -162,7 +162,7 @@ export default async function PublicationPage({ params }: PageProps) {
         {pub.bibtex && (
           <>
             <h2 className="text-xl font-bold tracking-tight mb-3">Cite</h2>
-            <pre className="text-sm font-mono bg-muted rounded-lg p-4 overflow-x-auto leading-relaxed mb-10">
+            <pre className="text-sm font-mono bg-muted rounded-lg p-4 whitespace-pre-wrap break-words leading-relaxed mb-10">
               {pub.bibtex}
             </pre>
           </>
