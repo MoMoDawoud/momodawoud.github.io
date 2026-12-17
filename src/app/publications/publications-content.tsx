@@ -38,18 +38,18 @@ function PublicationRow({ publication }: { publication: Publication }) {
   const typeBadgeColor = "bg-muted text-foreground-secondary";
 
   return (
-    <article className="py-4 px-3 -mx-3 rounded-lg hover:bg-muted/50 transition-colors duration-150">
+    <article className="py-5 px-4 -mx-4 rounded-xl hover:bg-accent-subtle transition-colors duration-150">
       <div className="flex flex-col sm:flex-row sm:gap-6">
         {/* Left: image thumbnail */}
         {publication.image && (
-          <div className="w-full sm:w-36 flex-shrink-0 mb-3 sm:mb-0">
-            <div className="relative w-full sm:w-36 h-24 rounded-lg border border-border overflow-hidden bg-muted group/thumb">
+          <div className="w-full sm:w-44 flex-shrink-0 mb-3 sm:mb-0">
+            <div className="relative w-full sm:w-44 aspect-[16/10] rounded-lg ring-1 ring-border overflow-hidden bg-white shadow-sm group/thumb">
               <Image
                 src={publication.image}
                 alt={`Figure from ${publication.title}`}
                 fill
                 className="object-cover transition-transform duration-300 group-hover/thumb:scale-105"
-                sizes="(max-width: 640px) 100vw, 144px"
+                sizes="(max-width: 640px) 100vw, 176px"
               />
             </div>
           </div>
@@ -57,14 +57,14 @@ function PublicationRow({ publication }: { publication: Publication }) {
 
         {/* Middle: title + authors + links */}
         <div className="flex-1 min-w-0">
-          <h3 className="font-serif text-base font-medium leading-snug mb-1.5">
+          <h3 className="font-serif text-lg font-semibold leading-snug mb-1.5">
             <Link href={`/publications/${publication.id}`} className="link-subtle">
               {publication.title}
             </Link>
           </h3>
 
           {/* Authors */}
-          <p className="font-mono text-sm text-foreground-tertiary mb-2">
+          <p className="text-sm text-foreground-tertiary leading-relaxed mb-1.5">
             {publication.authors.map((author, i) => (
               <span key={author}>
                 <span
@@ -72,7 +72,7 @@ function PublicationRow({ publication }: { publication: Publication }) {
                     author.toLowerCase().includes("mohamed") &&
                     (author.toLowerCase().includes("dawoud") ||
                       author.toLowerCase().includes("moustafa"))
-                      ? "text-foreground font-medium"
+                      ? "text-foreground font-semibold"
                       : ""
                   }
                 >
@@ -85,12 +85,12 @@ function PublicationRow({ publication }: { publication: Publication }) {
 
           {/* Venue — the one string a PC member scans for. It previously sat in
               the dim right rail, and below the link row on mobile. */}
-          <p className="text-base text-foreground-secondary font-medium mb-2">
+          <p className="text-base text-accent font-medium mb-2.5">
             {publication.shortVenue ?? publication.venue}
           </p>
 
           {/* Links row */}
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs">
+          <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1 font-mono text-sm">
             {publication.links.paper && publication.links.paper !== "#" && (
               <a
                 href={publication.links.paper}
@@ -180,7 +180,7 @@ function PublicationRow({ publication }: { publication: Publication }) {
           </div>
 
           {publication.press && publication.press.length > 0 && (
-            <p className="mt-1.5 font-mono text-xs text-foreground-quaternary">
+            <p className="mt-2.5 font-mono text-xs text-foreground-quaternary leading-relaxed">
               In the news:{" "}
               {publication.press.map((item, i) => (
                 <span key={item.href}>
@@ -211,11 +211,11 @@ function PublicationRow({ publication }: { publication: Publication }) {
         {/* Right: type badge, year, citations */}
         <div className="flex sm:flex-col items-start sm:items-end gap-2 sm:gap-1.5 mt-2 sm:mt-0 sm:w-28 flex-shrink-0">
           <div className="flex items-center gap-1.5 flex-wrap sm:justify-end">
-            <span className={`inline-block px-1.5 py-0.5 rounded text-xs font-mono font-medium uppercase tracking-wider ${typeBadgeColor}`}>
+            <span className={`inline-block px-2 py-0.5 rounded-full text-xs font-mono font-medium uppercase tracking-wider ${typeBadgeColor}`}>
               {publication.type}
             </span>
             {publication.status && (
-              <span className="inline-block px-1.5 py-0.5 rounded text-xs font-mono font-medium uppercase tracking-wider border border-accent/40 text-accent">
+              <span className="inline-block px-2 py-0.5 rounded-full text-xs font-mono font-medium uppercase tracking-wider bg-accent/10 dark:bg-accent/15 text-accent">
                 {publication.status}
               </span>
             )}
@@ -336,7 +336,7 @@ export function PublicationsContent() {
                 onClick={() => setShowSelected(false)}
                 className={`px-3 py-1.5 min-h-[36px] rounded transition-colors duration-150 ${
                   !showSelected
-                    ? "text-foreground bg-muted"
+                    ? "text-accent bg-accent/10 dark:bg-accent/15"
                     : "text-foreground-quaternary hover:text-foreground"
                 }`}
               >
@@ -346,7 +346,7 @@ export function PublicationsContent() {
                 onClick={() => setShowSelected(true)}
                 className={`px-3 py-1.5 min-h-[36px] rounded transition-colors duration-150 ${
                   showSelected
-                    ? "text-foreground bg-muted"
+                    ? "text-accent bg-accent/10 dark:bg-accent/15"
                     : "text-foreground-quaternary hover:text-foreground"
                 }`}
               >
@@ -358,7 +358,7 @@ export function PublicationsContent() {
 
         {/* Filters */}
         <FadeIn direction="none" delay={0.05}>
-          <div className="flex flex-wrap items-center gap-3 mb-6">
+          <div className="flex flex-wrap items-center gap-3 mb-10">
             {/* Search */}
             <div className="relative flex-1 min-w-[200px]">
               <Search className="absolute left-0 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-foreground-quaternary" />
@@ -417,10 +417,11 @@ export function PublicationsContent() {
           {groupedByYear.length > 0 ? (
             groupedByYear.map(([year, pubs]) => (
               <div key={year} className="mb-10">
-                <h2 className="font-serif text-2xl font-light text-foreground-quaternary tracking-tight mb-1">
-                  {year}
+                <h2 className="flex items-center gap-4 font-serif text-2xl font-semibold text-foreground tracking-tight mb-2">
+                  <span className="tabular-nums">{year}</span>
+                  <span aria-hidden className="h-px flex-1 bg-gradient-to-r from-accent/50 via-border to-transparent" />
                 </h2>
-                <div className="divide-y divide-border">
+                <div className="space-y-1">
                   {pubs.map((pub) => (
                     <PublicationRow key={pub.id} publication={pub} />
                   ))}

@@ -65,8 +65,8 @@
   --muted: #F1F5F9;
 
   /* Four-level foreground — near-black hierarchy */
-  --foreground: #000000;
-  --foreground-secondary: #0F172A;
+  --foreground: #0A0F1C;
+  --foreground-secondary: #1E293B;
   --foreground-tertiary: #334155;
   --foreground-quaternary: #475569;
 
@@ -82,7 +82,7 @@
   /* Accent — deep teal */
   --accent: #115E59;
   --accent-foreground: #FFFFFF;
-  --accent-subtle: #115E5908;
+  --accent-subtle: #115E590A;
 
   /* Utility */
   --destructive: #DC2626;
@@ -114,15 +114,16 @@
 .dark {
   /* Deep slate backgrounds */
   --background: #0B0F1A;
-  --card: #111827;
+  --card: #0F1626;
   --popover: #111827;
-  --muted: #1E293B;
+  --muted: #1A2436;
 
-  /* Cool slate foregrounds */
-  --foreground: #E2E8F0;
-  --foreground-secondary: #94A3B8;
-  --foreground-tertiary: #8B9AB1;
-  --foreground-quaternary: #7C8CA5;
+  /* Cool slate foregrounds — secondary is the body-text colour, so it needs
+     real contrast (#CBD5E1 on #0B0F1A ≈ 12.8:1). */
+  --foreground: #F1F5F9;
+  --foreground-secondary: #CBD5E1;
+  --foreground-tertiary: #A7B4C7;
+  --foreground-quaternary: #8B9AB1;
 
   --card-foreground: #E2E8F0;
   --popover-foreground: #E2E8F0;
@@ -138,8 +139,8 @@
   --accent-subtle: #5EEAD418;
 
   --destructive: #F87171;
-  --border: #1E293B;
-  --input: #1E293B;
+  --border: #253147;
+  --input: #253147;
   --ring: #5EEAD4;
 
   /* Charts — teal progression */
@@ -233,15 +234,50 @@ hr,
    ═══════════════════════════════════════════ */
 .gradient-link {
   color: var(--foreground);
-  text-decoration: none;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
   text-decoration-skip-ink: auto;
-  border-bottom: 1px solid var(--accent);
-  border-bottom-color: color-mix(in srgb, var(--accent) 35%, transparent);
-  transition: border-bottom-color 0.2s ease;
+  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
 }
 
 .gradient-link:hover {
-  border-bottom-color: var(--accent);
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+}
+
+/* ═══════════════════════════════════════════
+   SECTION HEADING — short teal rule under the title,
+   same mark the inner pages' PageHeader uses.
+   ═══════════════════════════════════════════ */
+.section-heading {
+  position: relative;
+  padding-bottom: 0.55rem;
+}
+.section-heading::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 2rem;
+  height: 2px;
+  border-radius: 9999px;
+  background: var(--accent);
+}
+
+/* Resting card: hairline border plus a whisper of shadow so cards read as
+   surfaces on white, and as lifted panels in dark mode. */
+@layer components {
+  .surface {
+    background: var(--card);
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 2px 8px rgba(15, 23, 42, 0.03);
+  }
+  .dark .surface {
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 1px 3px rgba(0, 0, 0, 0.35);
+  }
 }
 
 /* Line-clamp utility */
@@ -524,13 +560,13 @@ hr,
    CARD HOVER UTILITY
    ═══════════════════════════════════════════ */
 .card-hover {
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.15s ease;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.15s ease;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 2px 8px rgba(15, 23, 42, 0.03);
 }
 
 .card-hover:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 20px 50px color-mix(in srgb, var(--accent) 10%, transparent), 0 8px 20px color-mix(in srgb, var(--accent) 5%, transparent);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--accent) 9%, transparent), 0 4px 12px rgba(15, 23, 42, 0.05);
   border-color: color-mix(in srgb, var(--accent) 25%, var(--border));
 }
 

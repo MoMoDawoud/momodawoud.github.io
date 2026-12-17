@@ -97,14 +97,14 @@ function highlightName(authors: string) {
 
 function SectionHeading({ title, href, id }: { title: string; href?: string; id?: string }) {
   return (
-    <div className="flex items-baseline justify-between mb-6">
-      <h2 id={id} className="text-xl font-bold tracking-tight">{title}</h2>
+    <div className="flex items-end justify-between mb-7">
+      <h2 id={id} className="section-heading text-2xl font-bold tracking-tight">{title}</h2>
       {href && (
         <Link
           href={href}
-          className="text-sm font-mono text-foreground-tertiary hover:text-accent transition-colors duration-150 flex items-center gap-1"
+          className="group/va text-sm font-mono text-accent hover:text-foreground transition-colors duration-150 flex items-center gap-1 pb-2"
         >
-          View all <ArrowRight className="h-3 w-3" />
+          View all <ArrowRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover/va:translate-x-0.5" />
         </Link>
       )}
     </div>
@@ -138,7 +138,7 @@ export function HomeContent({ recentPosts = [] }: { recentPosts?: RecentPost[] }
           <section className="pb-12 flex flex-col sm:flex-row items-center sm:items-start gap-6 sm:gap-8">
             {/* Profile photo with 3D tilt */}
             <div className="flex-shrink-0">
-              <div className="w-52 h-52 sm:w-72 sm:h-72 rounded-2xl overflow-hidden border-2 border-border">
+              <div className="w-52 h-52 sm:w-72 sm:h-72 rounded-2xl overflow-hidden ring-1 ring-border shadow-[0_8px_30px_rgba(15,23,42,0.10)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.45)]">
                 <Image
                   src="/profile_pic.jpeg"
                   alt={siteConfig.name}
@@ -152,18 +152,18 @@ export function HomeContent({ recentPosts = [] }: { recentPosts?: RecentPost[] }
 
             {/* Bio */}
             <div className="text-center sm:text-left">
-              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight mb-1">
+              <h1 className="text-3xl sm:text-4xl font-bold tracking-tight leading-tight mb-2">
                 {siteConfig.name}
               </h1>
 
               {/* Affiliation badge */}
-              <p className="font-mono text-sm text-foreground-quaternary tracking-wide mb-2">
-                <span className="inline-block w-1.5 h-1.5 rounded-full bg-accent mr-1.5 align-middle" />
+              <p className="font-mono text-sm text-accent tracking-wide mb-5">
+                <span className="inline-block w-1.5 h-1.5 rounded-full bg-accent mr-2 align-middle" />
                 PhD Student · UC Santa Cruz
               </p>
 
 
-              <div className="space-y-3 max-w-[68ch] text-base text-foreground-secondary leading-relaxed text-left">
+              <div className="space-y-4 max-w-[68ch] text-base text-foreground-secondary leading-relaxed text-left">
                 <p>
                   I’m a PhD student in Computer Science and Engineering at{" "}
                   <a href="https://www.ucsc.edu" target="_blank" rel="noopener noreferrer" className="gradient-link">
@@ -188,7 +188,7 @@ export function HomeContent({ recentPosts = [] }: { recentPosts?: RecentPost[] }
                 <p>
                   AI can introduce new harms, amplify existing ones, and change how personal information is used and shared. My research in <strong>AI safety, privacy, and governance</strong> examines how these risks arise and what safeguards work in practice. I build tools to audit how organizations implement laws and platform policies and to evaluate their effects. My goal is to give regulators, platforms, researchers, and affected communities the evidence to decide where protections are needed and how to improve them. My work spans three areas.
                 </p>
-                <ol className="list-decimal space-y-3 pl-5 text-left marker:font-semibold">
+                <ol className="list-decimal space-y-3 pl-5 text-left marker:font-semibold marker:text-accent">
                   <li>
                     <strong>AI-enabled harm and abuse.</strong> I study how generative AI expands the reach of online abuse and where platforms can intervene. I examined how sellers advertised deepfake services on a mainstream marketplace (<a href="https://www.ndss-symposium.org/ndss-paper/from-underground-to-mainstream-marketplaces-measuring-ai-enabled-nsfw-deepfakes-on-fiverr/" className="gradient-link">USEC ’26</a>). I also studied the potential for platform governance measures, such as model takedowns, to prevent AI-generated nonconsensual intimate imagery.
                   </li>
@@ -202,7 +202,7 @@ export function HomeContent({ recentPosts = [] }: { recentPosts?: RecentPost[] }
               </div>
 
               {/* Social links — moved up into bio */}
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 mt-4 text-base justify-center sm:justify-start">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 mt-6 pt-5 border-t border-border max-w-[68ch] text-base justify-center sm:justify-start">
                 <a href={siteConfig.social.googleScholar} target="_blank" rel="noopener noreferrer" className="gradient-link text-foreground-tertiary">
                   Scholar
                 </a>
@@ -256,21 +256,23 @@ export function HomeContent({ recentPosts = [] }: { recentPosts?: RecentPost[] }
         <FadeIn direction="none" delay={0.05}>
           <section className="mb-16" aria-labelledby="section-news">
             <SectionHeading title="News" id="section-news" />
-            <div className="space-y-1">
+            <div className="space-y-0.5">
               {visibleNews.map((item, i) => (
                 <p
                   key={i}
-                  className="text-base leading-relaxed -mx-3 px-3 py-1.5 rounded-lg text-foreground-secondary hover:bg-accent-subtle transition-colors duration-150"
+                  className="text-base leading-relaxed -mx-3 px-3 py-2 rounded-lg text-foreground-secondary hover:bg-accent-subtle transition-colors duration-150 sm:grid sm:grid-cols-[9.5rem_1fr] sm:gap-x-6"
                 >
-                  <span className="font-semibold text-foreground">{item.date}:</span>{" "}
-                  {renderNewsText(item)}
+                  <span className="font-semibold text-foreground sm:font-medium sm:text-accent sm:tabular-nums">
+                    {item.date}<span className="sm:hidden">:</span>
+                  </span>{" "}
+                  <span>{renderNewsText(item)}</span>
                 </p>
               ))}
             </div>
             {news.length > 4 && (
               <button
                 onClick={() => setShowAllNews(!showAllNews)}
-                className="mt-3 text-base gradient-link font-medium"
+                className="mt-4 text-base gradient-link font-medium"
                 aria-expanded={showAllNews}
                 aria-label={showAllNews ? "Show fewer news items" : "Show all news items"}
               >
@@ -290,13 +292,13 @@ export function HomeContent({ recentPosts = [] }: { recentPosts?: RecentPost[] }
               {projects.map((project) => (
                 <div
                   key={project.title}
-                  className="p-4 rounded-xl border border-border"
+                  className="surface p-5 rounded-xl"
                 >
-                  <div className="flex items-start justify-between gap-x-4 mb-1">
+                  <div className="flex items-start justify-between gap-x-4 mb-1.5">
                     <h3 className="text-base font-semibold leading-snug flex-1 min-w-0">
                       {project.title}
                     </h3>
-                    <span className="font-mono text-xs uppercase tracking-wider text-accent border border-accent/40 rounded px-1.5 py-0.5 flex-shrink-0">
+                    <span className="font-mono text-xs uppercase tracking-wider text-accent bg-accent/10 dark:bg-accent/15 rounded-full px-2.5 py-1 flex-shrink-0">
                       {project.status}
                     </span>
                   </div>
@@ -336,7 +338,7 @@ export function HomeContent({ recentPosts = [] }: { recentPosts?: RecentPost[] }
               <FadeIn key={pub.id} direction="none" delay={0.02}>
                 {/* A div, not a wrapping <a>: the footer carries more than one
                     link, and anchors cannot nest. */}
-                <div className="group card-hover flex flex-col sm:flex-row gap-5 p-4 rounded-xl border border-border hover:border-accent/30 hover:bg-accent-subtle">
+                <div className="group card-hover surface flex flex-col sm:flex-row gap-6 p-5 rounded-xl hover:border-accent/30">
                   {/* Thumbnail */}
                   <a
                     href={pub.links.paper}
@@ -344,7 +346,7 @@ export function HomeContent({ recentPosts = [] }: { recentPosts?: RecentPost[] }
                     rel="noopener noreferrer"
                     tabIndex={-1}
                     aria-hidden="true"
-                    className="relative block w-full sm:w-56 sm:flex-shrink-0 aspect-[16/10] rounded-lg overflow-hidden bg-muted border border-border"
+                    className="relative block w-full sm:w-60 sm:flex-shrink-0 aspect-[16/10] rounded-lg overflow-hidden bg-white ring-1 ring-border"
                   >
                     <Image
                       src={pub.image ?? ''}
@@ -360,7 +362,7 @@ export function HomeContent({ recentPosts = [] }: { recentPosts?: RecentPost[] }
                     <span className="font-mono text-sm text-foreground-quaternary tabular-nums">
                       {pub.year}
                     </span>
-                    <h3 className="text-base font-semibold leading-snug mb-1">
+                    <h3 className="text-base font-semibold leading-snug mt-0.5 mb-1.5">
                       <a
                         href={pub.links.paper}
                         target="_blank"
@@ -373,15 +375,15 @@ export function HomeContent({ recentPosts = [] }: { recentPosts?: RecentPost[] }
                     <p className="text-sm text-foreground-tertiary leading-relaxed mb-1">
                       {highlightName(pub.authors.join(', '))}
                     </p>
-                    <p className="text-sm italic text-foreground-quaternary mb-2">
+                    <p className="text-sm font-medium text-accent mb-2.5">
                       {pub.shortVenue ?? pub.venue}
                       {pub.status && (
-                        <span className="not-italic font-mono uppercase tracking-wider text-xs text-accent ml-2">
+                        <span className="font-mono uppercase tracking-wider text-xs text-accent bg-accent/10 dark:bg-accent/15 rounded-full px-2 py-0.5 ml-2">
                           {pub.status}
                         </span>
                       )}
                     </p>
-                    <p className="text-sm text-foreground-secondary leading-relaxed mb-2">
+                    <p className="text-sm text-foreground-secondary leading-relaxed mb-3">
                       {pub.summary ?? pub.abstract}
                     </p>
                     <div className="flex flex-wrap gap-x-3 text-sm font-mono">
@@ -420,7 +422,7 @@ export function HomeContent({ recentPosts = [] }: { recentPosts?: RecentPost[] }
         <FadeIn direction="none" delay={0.09}>
           <section className="mb-16" aria-labelledby="section-posts">
             <SectionHeading title="Recent Posts" href="/blog" id="section-posts" />
-            <div className="space-y-2">
+            <div className="divide-y divide-border">
               {[
                 ...recentPosts.map((p) => ({
                   key: p.slug,
@@ -478,7 +480,7 @@ export function HomeContent({ recentPosts = [] }: { recentPosts?: RecentPost[] }
                     </>
                   );
                   const cls =
-                    "group block -mx-3 px-3 py-3 rounded-lg hover:bg-accent-subtle transition-colors duration-150";
+                    "group block -mx-3 px-3 py-4 rounded-lg hover:bg-accent-subtle transition-colors duration-150";
                   return post.external ? (
                     <a
                       key={post.key}
@@ -507,7 +509,7 @@ export function HomeContent({ recentPosts = [] }: { recentPosts?: RecentPost[] }
             ═══════════════════════════════════════ */}
         <FadeIn direction="none" delay={0.1}>
           <section className="mb-16" aria-labelledby="section-collaborate">
-            <h2 id="section-collaborate" className="text-xl font-bold tracking-tight mb-3">
+            <h2 id="section-collaborate" className="section-heading text-2xl font-bold tracking-tight mb-5">
               Let&apos;s Collaborate
             </h2>
             <p className="text-base text-foreground-secondary leading-relaxed mb-5 max-w-xl">
@@ -515,9 +517,9 @@ export function HomeContent({ recentPosts = [] }: { recentPosts?: RecentPost[] }
             </p>
             <a
               href={`mailto:${siteConfig.email}`}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-border hover:border-accent/30 text-base font-medium transition-colors duration-150 hover:bg-accent-subtle"
+              className="group/cta inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-accent text-accent-foreground text-base font-medium shadow-sm hover:opacity-90 transition-opacity duration-150"
             >
-              Get in touch <ArrowRight className="h-3.5 w-3.5" />
+              Get in touch <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover/cta:translate-x-0.5" />
             </a>
           </section>
         </FadeIn>
