@@ -10,7 +10,6 @@ import { publications } from "@/data/publications";
 import { substackPosts } from "@/data/substack";
 import { projects } from "@/data/projects";
 import { FadeIn } from "@/components/animations/fade-in";
-import { AtAGlance, PrivAuditSpotlight } from "@/components/sections/research-visuals";
 
 /* ─────────────────────────────────────────
    DATA
@@ -176,7 +175,6 @@ export function HomeContent({ recentPosts = [] }: { recentPosts?: RecentPost[] }
                   ))}
                 </ul>
               </nav>
-              <AtAGlance />
             </div>
 
             {/* Bio */}
@@ -230,11 +228,27 @@ export function HomeContent({ recentPosts = [] }: { recentPosts?: RecentPost[] }
                 </ol>
               </div>
 
+              {/* Press: one compact line, outlets come from publications.ts */}
+              {privauditPress.length > 0 && (
+                <p className="mt-5 max-w-[68ch] text-sm text-foreground-tertiary leading-relaxed text-left">
+                  <span className="font-mono uppercase tracking-wider text-xs text-accent mr-2">In the news</span>
+                  {privauditPress.map((p, i) => (
+                    <span key={p.href}>
+                      {i > 0 && <span className="text-foreground-quaternary"> · </span>}
+                      <a href={p.href} target="_blank" rel="noopener noreferrer" className="gradient-link">
+                        {p.outlet}
+                      </a>
+                    </span>
+                  ))}
+                  <span className="text-foreground-quaternary"> (</span>
+                  <Link href="/publications/privaudit-ccpa-2026" className="gradient-link">PrivAudit</Link>
+                  <span className="text-foreground-quaternary">)</span>
+                </p>
+              )}
             </div>
           </section>
         </FadeIn>
 
-        <PrivAuditSpotlight />
 
         {/* ═══════════════════════════════════════
             NEWS
