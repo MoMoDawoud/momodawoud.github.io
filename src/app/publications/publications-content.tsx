@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Search, ChevronDown, ChevronUp } from "lucide-react";
+import { Search, ChevronDown, ChevronUp, ArrowUpRight, X } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { FadeIn } from "@/components/animations/fade-in";
 import {
@@ -16,7 +16,7 @@ import {
    PUBLICATION ROW
    ───────────────────────────────────────── */
 
-function PublicationRow({ publication }: { publication: Publication }) {
+function PublicationRow({ publication, onTagClick, activeTag }: { publication: Publication; onTagClick: (tag: string) => void; activeTag: string | null }) {
   const [showAbstract, setShowAbstract] = useState(false);
   const [showBibtex, setShowBibtex] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -43,15 +43,22 @@ function PublicationRow({ publication }: { publication: Publication }) {
         {/* Left: image thumbnail */}
         {publication.image && (
           <div className="w-full sm:w-44 flex-shrink-0 mb-3 sm:mb-0">
-            <div className="relative w-full sm:w-44 aspect-[16/10] rounded-lg ring-1 ring-border overflow-hidden bg-white shadow-sm group/thumb">
+            <Link
+              href={`/publications/${publication.id}`}
+              aria-label={`Open the page for ${publication.title}`}
+              className="relative block w-full sm:w-44 aspect-[16/10] rounded-lg ring-1 ring-border overflow-hidden bg-white shadow-sm group/thumb"
+            >
               <Image
                 src={publication.image}
                 alt={`Figure from ${publication.title}`}
                 fill
-                className="object-cover transition-transform duration-300 group-hover/thumb:scale-105"
+                className="object-cover transition-all duration-300 group-hover/thumb:scale-105 group-hover/thumb:brightness-[0.97]"
                 sizes="(max-width: 640px) 100vw, 176px"
               />
-            </div>
+              <span className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-1 py-1 text-xs font-medium text-white bg-gradient-to-t from-[#115E59]/90 to-transparent opacity-0 translate-y-1 group-hover/thumb:opacity-100 group-hover/thumb:translate-y-0 transition-all duration-300">
+                View paper <ArrowUpRight className="w-3 h-3" />
+              </span>
+            </Link>
           </div>
         )}
 
@@ -197,12 +204,19 @@ function PublicationRow({ publication }: { publication: Publication }) {
           {publication.tags.length > 0 && (
             <div className="flex flex-wrap gap-1.5 mt-2.5">
               {publication.tags.map((tag) => (
-                <span
+                <button
                   key={tag}
-                  className="font-mono text-xs text-foreground-quaternary bg-muted px-2 py-0.5 rounded-full"
+                  type="button"
+                  onClick={() => onTagClick(tag)}
+                  aria-pressed={activeTag === tag}
+                  className={`font-mono text-xs px-2 py-0.5 rounded-full transition-colors duration-150 ${
+                    activeTag === tag
+                      ? "bg-accent text-accent-foreground"
+                      : "text-foreground-quaternary bg-muted hover:text-accent hover:bg-accent/10"
+                  }`}
                 >
                   {tag}
-                </span>
+                </button>
               ))}
             </div>
           )}
@@ -270,6 +284,24 @@ export function PublicationsContent() {
   const [selectedType, setSelectedType] = useState("all");
   const [selectedYear, setSelectedYear] = useState<string | null>(null);
   const [showSelected, setShowSelected] = useState(false);
+  const [selectedTag, setSelectedTag] = useState<string | null>(null);
+
+  // Deep links from tag chips elsewhere (/publications?tag=...). Read after
+  // mount so the static HTML still lists every paper for crawlers.
+  useEffect(() => {
+    const tag = new URLSearchParams(window.location.search).get("tag");
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time sync from the URL
+    if (tag) setSelectedTag(tag);
+  }, []);
+
+  const toggleTag = (tag: string | null) => {
+    const next = tag && tag !== selectedTag ? tag : null;
+    setSelectedTag(next);
+    const url = new URL(window.location.href);
+    if (next) url.searchParams.set("tag", next);
+    else url.searchParams.delete("tag");
+    window.history.replaceState(null, "", url);
+  };
 
   const filteredPublications = useMemo(() => {
     let results = publications;
@@ -291,8 +323,9 @@ export function PublicationsContent() {
       results = results.filter(
         (pub) => pub.year.toString() === selectedYear
       );
+    if (selectedTag) results = results.filter((pub) => pub.tags.includes(selectedTag));
     return results;
-  }, [searchQuery, selectedType, selectedYear, showSelected]);
+  }, [searchQuery, selectedType, selectedYear, showSelected, selectedTag]);
 
   const groupedByYear = useMemo(() => {
     const groups: Record<string, Publication[]> = {};
@@ -309,12 +342,14 @@ export function PublicationsContent() {
     setSelectedType("all");
     setSelectedYear(null);
     setShowSelected(false);
+    toggleTag(null);
   };
   const hasFilters =
     searchQuery ||
     selectedType !== "all" ||
     selectedYear ||
-    showSelected;
+    showSelected ||
+    selectedTag;
 
   return (
     <div className="pt-20 pb-16">
@@ -401,6 +436,16 @@ export function PublicationsContent() {
               <option value="preprint">Preprint</option>
             </select>
 
+            {selectedTag && (
+              <button
+                onClick={() => toggleTag(null)}
+                className="inline-flex items-center gap-1.5 font-mono text-sm px-2.5 py-1 rounded-full bg-accent text-accent-foreground"
+                aria-label={`Remove topic filter ${selectedTag}`}
+              >
+                {selectedTag} <X className="w-3.5 h-3.5" />
+              </button>
+            )}
+
             {hasFilters && (
               <button
                 onClick={clearFilters}
@@ -417,13 +462,13 @@ export function PublicationsContent() {
           {groupedByYear.length > 0 ? (
             groupedByYear.map(([year, pubs]) => (
               <div key={year} className="mb-10">
-                <h2 className="flex items-center gap-4 font-serif text-2xl font-semibold text-foreground tracking-tight mb-2">
+                <h2 className="sticky top-16 z-10 -mx-4 px-4 py-2 bg-background/90 backdrop-blur-sm flex items-center gap-4 font-serif text-2xl font-semibold text-foreground tracking-tight mb-2">
                   <span className="tabular-nums">{year}</span>
                   <span aria-hidden className="h-px flex-1 bg-gradient-to-r from-accent/50 via-border to-transparent" />
                 </h2>
                 <div className="space-y-1">
                   {pubs.map((pub) => (
-                    <PublicationRow key={pub.id} publication={pub} />
+                    <PublicationRow key={pub.id} publication={pub} onTagClick={toggleTag} activeTag={selectedTag} />
                   ))}
                 </div>
               </div>

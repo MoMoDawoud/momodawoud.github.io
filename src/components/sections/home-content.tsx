@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Award, Briefcase, FileText, FileX, GraduationCap, Mic, Newspaper, Sparkles, Users, type LucideIcon } from "lucide-react";
 import { siteConfig } from "@/data/site-config";
 import { formatPostDate } from "@/lib/utils";
 import { publications } from "@/data/publications";
@@ -45,6 +45,30 @@ const news: { date: string; text: string; mood?: "good" | "bad"; title?: string;
 ];
 
 const selectedPublications = publications.filter((p) => p.selected);
+
+/* Icon per news item, inferred from its wording so entries need no extra field. */
+function newsIcon(text: string): { Icon: LucideIcon; label: string } {
+  const t = text.toLowerCase();
+  if (t.includes("covered by")) return { Icon: Newspaper, label: "Press" };
+  if (t.includes("rejected")) return { Icon: FileX, label: "Rejection" };
+  if (t.includes("accepted") || t.includes("published")) return { Icon: FileText, label: "Paper" };
+  if (t.includes("presented") || t.includes("lecture")) return { Icon: Mic, label: "Talk" };
+  if (t.includes("committee") || t.includes("reviewer") || t.includes("selected") || t.includes("featured")) return { Icon: Award, label: "Recognition" };
+  if (t.includes("phd") || t.includes("master")) return { Icon: GraduationCap, label: "Education" };
+  if (t.includes("joined") || t.includes("employed")) return { Icon: Briefcase, label: "Role" };
+  if (t.includes("launched")) return { Icon: Sparkles, label: "Launch" };
+  return { Icon: Users, label: "Event" };
+}
+
+const MONTHS = ["january","february","march","april","may","june","july","august","september","october","november","december"];
+/* "New" = the item's month started under 45 days ago. Month-level dates, so
+   this is approximate by design. */
+function isRecent(date: string, now: Date) {
+  const [m, y] = date.toLowerCase().split(" ");
+  const start = new Date(Number(y), MONTHS.indexOf(m), 1);
+  const days = (now.getTime() - start.getTime()) / 86400000;
+  return days >= 0 && days < 45;
+}
 
 /* ─────────────────────────────────────────
    HELPERS
@@ -125,6 +149,14 @@ interface RecentPost {
 
 export function HomeContent({ recentPosts = [] }: { recentPosts?: RecentPost[] }) {
   const [showAllNews, setShowAllNews] = useState(false);
+  // Today's date on the client only (null during static render), so the
+  // NEW pill tracks the visitor's date rather than the build date.
+  const today = useSyncExternalStore(
+    () => () => {},
+    () => Math.floor(Date.now() / 86400000),
+    () => null
+  );
+  const now = today === null ? null : new Date(today * 86400000);
   const visibleNews = showAllNews ? news : news.slice(0, 4);
 
   return (
@@ -138,13 +170,13 @@ export function HomeContent({ recentPosts = [] }: { recentPosts?: RecentPost[] }
           <section className="pb-12 flex flex-col sm:flex-row items-center sm:items-start gap-6 sm:gap-8">
             {/* Profile photo with 3D tilt */}
             <div className="flex-shrink-0">
-              <div className="w-52 h-52 sm:w-72 sm:h-72 rounded-2xl overflow-hidden ring-1 ring-border shadow-[0_8px_30px_rgba(15,23,42,0.10)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.45)]">
+              <div className="group/photo w-52 h-52 sm:w-72 sm:h-72 rounded-2xl overflow-hidden ring-1 ring-border hover:ring-2 hover:ring-accent/60 transition-all duration-300 shadow-[0_8px_30px_rgba(15,23,42,0.10)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.45)]">
                 <Image
                   src="/profile_pic.jpeg"
                   alt={siteConfig.name}
                   width={288}
                   height={288}
-                  className="object-cover w-full h-full"
+                  className="object-cover w-full h-full transition-transform duration-500 ease-out group-hover/photo:scale-[1.04]"
                   priority
                 />
               </div>
@@ -254,7 +286,7 @@ export function HomeContent({ recentPosts = [] }: { recentPosts?: RecentPost[] }
             NEWS
             ═══════════════════════════════════════ */}
         <FadeIn direction="none" delay={0.05}>
-          <section className="mb-16" aria-labelledby="section-news">
+          <section className="mb-16 reveal" aria-labelledby="section-news">
             <SectionHeading title="News" id="section-news" />
             <div className="space-y-0.5">
               {visibleNews.map((item, i) => (
@@ -265,7 +297,21 @@ export function HomeContent({ recentPosts = [] }: { recentPosts?: RecentPost[] }
                   <span className="font-semibold text-foreground sm:font-medium sm:text-accent sm:tabular-nums">
                     {item.date}<span className="sm:hidden">:</span>
                   </span>{" "}
-                  <span>{renderNewsText(item)}</span>
+                  <span className="flex gap-3 items-start">
+                    {(() => {
+                      const { Icon, label } = newsIcon(item.text);
+                      return (
+                        <span title={label} className="mt-[0.3em] flex-shrink-0 inline-flex items-center justify-center w-[1.6em] h-[1.6em] rounded-md bg-accent/10 dark:bg-accent/15 text-accent">
+                          <Icon className="w-[0.95em] h-[0.95em]" aria-hidden="true" />
+                          <span className="sr-only">{label}:</span>
+                        </span>
+                      );
+                    })()}
+                    <span>
+                      {now && isRecent(item.date, now) && <span className="news-new">NEW</span>}
+                      {renderNewsText(item)}
+                    </span>
+                  </span>
                 </p>
               ))}
             </div>
@@ -286,7 +332,7 @@ export function HomeContent({ recentPosts = [] }: { recentPosts?: RecentPost[] }
             WORK IN PROGRESS
             ═══════════════════════════════════════ */}
         <FadeIn direction="none" delay={0.08}>
-          <section className="mb-16" aria-labelledby="section-wip">
+          <section className="mb-16 reveal" aria-labelledby="section-wip">
             <SectionHeading title="Work in Progress" id="section-wip" />
             <div className="space-y-4">
               {projects.map((project) => (
@@ -330,7 +376,7 @@ export function HomeContent({ recentPosts = [] }: { recentPosts?: RecentPost[] }
         {/* ═══════════════════════════════════════
             PUBLICATIONS
             ═══════════════════════════════════════ */}
-        <section className="mb-16" aria-labelledby="section-publications">
+        <section className="mb-16 reveal" aria-labelledby="section-publications">
           <SectionHeading title="Publications" href="/publications" id="section-publications" />
 
           <div className="space-y-4">
@@ -352,9 +398,12 @@ export function HomeContent({ recentPosts = [] }: { recentPosts?: RecentPost[] }
                       src={pub.image ?? ''}
                       alt=""
                       fill
-                      className="object-cover transition-transform duration-300 group-hover:scale-105"
+                      className="object-cover transition-all duration-300 group-hover:scale-105 group-hover:brightness-[0.97]"
                       sizes="(max-width: 640px) 100vw, 224px"
                     />
+                    <span className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-1 py-1.5 text-sm font-medium text-white bg-gradient-to-t from-[#115E59]/90 to-transparent opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                      Open paper <ArrowUpRight className="w-3.5 h-3.5" />
+                    </span>
                   </a>
 
                   {/* Text content */}
@@ -410,6 +459,29 @@ export function HomeContent({ recentPosts = [] }: { recentPosts?: RecentPost[] }
                         </a>
                       )}
                     </div>
+                    {pub.press && pub.press.length > 0 && (
+                      <Link
+                        href={`/publications/${pub.id}#press`}
+                        className="mt-2.5 inline-flex items-center gap-1.5 text-sm text-foreground-tertiary hover:text-accent transition-colors duration-150"
+                      >
+                        <Newspaper className="w-3.5 h-3.5 text-accent" aria-hidden="true" />
+                        In the news · {pub.press.length} outlets
+                        <ArrowRight className="w-3 h-3" />
+                      </Link>
+                    )}
+                    {pub.tags.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5 mt-3">
+                        {pub.tags.map((tag) => (
+                          <Link
+                            key={tag}
+                            href={`/publications?tag=${encodeURIComponent(tag)}`}
+                            className="font-mono text-xs text-foreground-quaternary bg-muted px-2 py-0.5 rounded-full hover:text-accent hover:bg-accent/10 transition-colors duration-150"
+                          >
+                            {tag}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </div>
               </FadeIn>
@@ -424,7 +496,7 @@ export function HomeContent({ recentPosts = [] }: { recentPosts?: RecentPost[] }
             RECENT POSTS
             ═══════════════════════════════════════ */}
         <FadeIn direction="none" delay={0.09}>
-          <section className="mb-16" aria-labelledby="section-posts">
+          <section className="mb-16 reveal" aria-labelledby="section-posts">
             <SectionHeading title="Recent Posts" href="/blog" id="section-posts" />
             <div className="divide-y divide-border">
               {[
@@ -512,7 +584,7 @@ export function HomeContent({ recentPosts = [] }: { recentPosts?: RecentPost[] }
             LET'S COLLABORATE
             ═══════════════════════════════════════ */}
         <FadeIn direction="none" delay={0.1}>
-          <section className="mb-16" aria-labelledby="section-collaborate">
+          <section className="mb-16 reveal" aria-labelledby="section-collaborate">
             <h2 id="section-collaborate" className="section-heading text-2xl font-bold tracking-tight mb-5">
               Let&apos;s Collaborate
             </h2>

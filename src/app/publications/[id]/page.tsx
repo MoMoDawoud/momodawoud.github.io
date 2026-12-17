@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { publications, type Publication } from "@/data/publications";
+import { FigureZoom } from "@/components/figure-zoom";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -135,9 +135,7 @@ export default async function PublicationPage({ params }: PageProps) {
         )}
 
         {(pub.figure ?? pub.image) && (
-          <div className="rounded-xl border border-border overflow-hidden bg-white p-3 mb-8">
-            <Image src={(pub.figure ?? pub.image)!} alt={`Figure from ${pub.title}`} width={1600} height={900} className="w-full h-auto" sizes="(max-width: 896px) 100vw, 896px" />
-          </div>
+          <FigureZoom src={(pub.figure ?? pub.image)!} alt={`Figure from ${pub.title}`} />
         )}
 
         <h2 className="text-xl font-bold tracking-tight mb-3">Abstract</h2>
@@ -145,7 +143,7 @@ export default async function PublicationPage({ params }: PageProps) {
 
         {pub.press && pub.press.length > 0 && (
           <>
-            <h2 className="text-xl font-bold tracking-tight mb-3">In the News</h2>
+            <h2 id="press" className="scroll-mt-24 text-xl font-bold tracking-tight mb-3">In the News</h2>
             <ul className="space-y-1.5 mb-10 text-base">
               {pub.press.map((item) => (
                 <li key={item.href}>
@@ -171,9 +169,13 @@ export default async function PublicationPage({ params }: PageProps) {
         {pub.tags.length > 0 && (
           <div className="flex flex-wrap gap-1.5">
             {pub.tags.map((tag) => (
-              <span key={tag} className="font-mono text-xs text-foreground-quaternary bg-muted px-2 py-0.5 rounded-full">
+              <Link
+                key={tag}
+                href={`/publications?tag=${encodeURIComponent(tag)}`}
+                className="font-mono text-xs text-foreground-quaternary bg-muted px-2 py-0.5 rounded-full hover:text-accent hover:bg-accent/10 transition-colors duration-150"
+              >
                 {tag}
-              </span>
+              </Link>
             ))}
           </div>
         )}

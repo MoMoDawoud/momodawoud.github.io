@@ -234,18 +234,23 @@ hr,
    ═══════════════════════════════════════════ */
 .gradient-link {
   color: var(--foreground);
-  text-decoration-line: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.22em;
-  text-decoration-skip-ink: auto;
-  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
-  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+  text-decoration: none;
+  /* Two underlines: a faint resting line, and a teal one that grows from the
+     left on hover. Background (not text-decoration) so the width can animate. */
+  background-image:
+    linear-gradient(var(--accent), var(--accent)),
+    linear-gradient(color-mix(in srgb, var(--accent) 40%, transparent), color-mix(in srgb, var(--accent) 40%, transparent));
+  background-size: 0% 2px, 100% 1px;
+  background-position: left 100%, left 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 0.08em;
+  transition: color 0.15s ease, background-size 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
 }
 
-.gradient-link:hover {
+.gradient-link:hover,
+.gradient-link:focus-visible {
   color: var(--accent);
-  text-decoration-color: var(--accent);
-  text-decoration-thickness: 2px;
+  background-size: 100% 2px, 100% 1px;
 }
 
 /* ═══════════════════════════════════════════
@@ -265,6 +270,11 @@ hr,
   height: 2px;
   border-radius: 9999px;
   background: var(--accent);
+  transition: width 0.6s cubic-bezier(0.25, 0.1, 0.25, 1) 0.15s;
+}
+/* Draws itself when its section scrolls into view (see ScrollReveal). */
+.reveal-pending .section-heading::after {
+  width: 0;
 }
 
 /* Resting card: hairline border plus a whisper of shadow so cards read as
@@ -705,3 +715,35 @@ hr,
 .anim-stagger > *:nth-child(9) { animation-delay: 0.64s; }
 .anim-stagger > *:nth-child(10) { animation-delay: 0.72s; }
 .anim-stagger > *:nth-child(11) { animation-delay: 0.8s; }
+
+/* ═══════════════════════════════════════════
+   REVEAL ON SCROLL
+   ScrollReveal adds .reveal-pending only to .reveal elements that start below
+   the fold, so nothing is hidden without JS and nothing above the fold flickers.
+   ═══════════════════════════════════════════ */
+.reveal {
+  transition: opacity 0.6s cubic-bezier(0.25, 0.1, 0.25, 1), transform 0.6s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+.reveal.reveal-pending {
+  opacity: 0;
+  transform: translateY(18px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal.reveal-pending { opacity: 1; transform: none; }
+  .reveal-pending .section-heading::after { width: 2rem; }
+}
+
+/* NEW pill on recent news items */
+.news-new {
+  display: inline-block;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.68em;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  color: var(--accent-foreground);
+  background: var(--accent);
+  border-radius: 9999px;
+  padding: 0.12em 0.6em;
+  margin-right: 0.5em;
+  vertical-align: 0.15em;
+}

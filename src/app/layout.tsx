@@ -8,6 +8,7 @@ import { PersonJsonLd } from "@/components/structured-data";
 import { BackToTop } from "@/components/back-to-top";
 import { ScrollProgress } from "@/components/scroll-progress";
 import { KonamiConfetti } from "@/components/interactive/konami-confetti";
+import { ScrollReveal } from "@/components/scroll-reveal";
 import "./globals.css";
 
 const inter = Inter({
@@ -124,6 +125,7 @@ export default function RootLayout({
           </a>
           <ScrollProgress />
           <KonamiConfetti />
+          <ScrollReveal />
           <div className="relative min-h-screen flex flex-col">
             <Navigation posts={getAllPosts().map(({ slug, title, description }) => ({ slug, title, description }))} />
             <main id="main-content" className="flex-1">
