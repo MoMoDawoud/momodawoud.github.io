@@ -149,6 +149,33 @@ export function HomeContent({ recentPosts = [] }: { recentPosts?: RecentPost[] }
                   priority
                 />
               </div>
+
+              {/* Profile links sit under the photo, the way most academic
+                  homepages keep contact and profiles beside the portrait,
+                  so they are visible without reading the whole bio. */}
+              <nav aria-label="Profiles" className="mt-4 w-52 sm:w-72">
+                <ul className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-base">
+                  {[
+                    { label: "Scholar", href: siteConfig.social.googleScholar },
+                    { label: "ORCID", href: siteConfig.social.orcid },
+                    { label: "GitHub", href: siteConfig.social.github },
+                    { label: "LinkedIn", href: siteConfig.social.linkedin },
+                    { label: "Substack", href: siteConfig.social.substack },
+                    { label: "Email", href: `mailto:${siteConfig.email}` },
+                  ].map((l) => (
+                    <li key={l.label} className="flex items-center gap-2 min-w-0">
+                      <span aria-hidden="true" className="w-1 h-1 rounded-full bg-accent/70 flex-shrink-0" />
+                      <a
+                        href={l.href}
+                        {...(l.href.startsWith("mailto:") ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+                        className="gradient-link text-foreground-tertiary"
+                      >
+                        {l.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
               <AtAGlance />
             </div>
 
@@ -201,33 +228,6 @@ export function HomeContent({ recentPosts = [] }: { recentPosts?: RecentPost[] }
                     <strong>Agentic safety and privacy.</strong> I’m exploring how to design and evaluate AI agents that respect <strong>contextual privacy</strong> across tasks and jurisdictions.
                   </li>
                 </ol>
-              </div>
-
-              {/* Social links — moved up into bio */}
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 mt-6 pt-5 border-t border-border max-w-[68ch] text-base justify-center sm:justify-start">
-                <a href={siteConfig.social.googleScholar} target="_blank" rel="noopener noreferrer" className="gradient-link text-foreground-tertiary">
-                  Scholar
-                </a>
-                <span className="text-foreground-quaternary">&middot;</span>
-                <a href={siteConfig.social.orcid} target="_blank" rel="noopener noreferrer" className="gradient-link text-foreground-tertiary">
-                  ORCID
-                </a>
-                <span className="text-foreground-quaternary">&middot;</span>
-                <a href={siteConfig.social.substack} target="_blank" rel="noopener noreferrer" className="gradient-link text-foreground-tertiary">
-                  Substack
-                </a>
-                <span className="text-foreground-quaternary">&middot;</span>
-                <a href={siteConfig.social.github} target="_blank" rel="noopener noreferrer" className="gradient-link text-foreground-tertiary">
-                  GitHub
-                </a>
-                <span className="text-foreground-quaternary">&middot;</span>
-                <a href={siteConfig.social.linkedin} target="_blank" rel="noopener noreferrer" className="gradient-link text-foreground-tertiary">
-                  LinkedIn
-                </a>
-                <span className="text-foreground-quaternary">&middot;</span>
-                <a href={`mailto:${siteConfig.email}`} className="gradient-link text-foreground-tertiary">
-                  Email
-                </a>
               </div>
 
             </div>
@@ -345,10 +345,22 @@ export function HomeContent({ recentPosts = [] }: { recentPosts?: RecentPost[] }
 
                   {/* Text content */}
                   <div className="flex-1 min-w-0">
-                    <span className="font-mono text-sm text-foreground-quaternary tabular-nums">
-                      {pub.year}
-                    </span>
-                    <h3 className="text-base font-semibold leading-snug mt-0.5 mb-1.5">
+                    {/* Venue first: readers in this field scan by venue, so it
+                        leads the entry as a label instead of trailing in italics. */}
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mb-1.5">
+                      <span className="font-mono text-sm font-semibold text-accent bg-accent/[0.07] border border-accent/25 rounded px-2 py-0.5 tabular-nums">
+                        {pub.shortVenue ?? pub.venue}
+                      </span>
+                      {!(pub.shortVenue ?? pub.venue).includes(String(pub.year)) && (
+                        <span className="font-mono text-sm text-foreground-quaternary tabular-nums">{pub.year}</span>
+                      )}
+                      {pub.status && (
+                        <span className="font-mono uppercase tracking-wider text-xs text-accent">
+                          {pub.status}
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="text-base font-semibold leading-snug mb-1">
                       <a
                         href={pub.links.paper}
                         target="_blank"
@@ -358,16 +370,8 @@ export function HomeContent({ recentPosts = [] }: { recentPosts?: RecentPost[] }
                         {pub.title}
                       </a>
                     </h3>
-                    <p className="text-sm text-foreground-tertiary leading-relaxed mb-1">
+                    <p className="text-sm text-foreground-tertiary leading-relaxed mb-2">
                       {highlightName(pub.authors.join(', '))}
-                    </p>
-                    <p className="text-sm font-medium text-accent mb-2.5">
-                      {pub.shortVenue ?? pub.venue}
-                      {pub.status && (
-                        <span className="font-mono uppercase tracking-wider text-xs text-accent bg-accent/10 dark:bg-accent/15 rounded-full px-2 py-0.5 ml-2">
-                          {pub.status}
-                        </span>
-                      )}
                     </p>
                     <p className="text-sm text-foreground-secondary leading-relaxed mb-3">
                       {pub.summary ?? pub.abstract}
