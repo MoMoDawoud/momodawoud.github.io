@@ -34,6 +34,38 @@ export interface Publication {
 
 export const publications: Publication[] = [
   {
+    id: "php2shell-pam-2027",
+    title: "Attack, Defense and AI: A First-Look Measurement of the php2shell Emergency",
+    authors: [
+      "Mohamed Moustafa Dawoud",
+      "Wentao Du",
+      "Diwen Xue",
+      "Ram Sundara Raman",
+    ],
+    venue: "Passive and Active Measurement Conference (PAM)",
+    shortVenue: "PAM 2027",
+    year: 2027,
+    type: "conference",
+    abstract:
+      "In October 2026, PHP disclosed php2shell, two critical remote code execution vulnerabilities affecting releases back to 2012. We measure the emergency from both attackers' and defenders' perspectives using honeypots, production logs from three organizations, hourly scans of endpoints hosting popular websites, and public DShield, Censys, and GitHub data, and examine how AI took part in discovery, public tooling, and patching.",
+    tags: [
+      "Vulnerability Response",
+      "Patch Adoption",
+      "Honeypots",
+      "Internet Measurement",
+      "Generative AI",
+    ],
+    links: {},
+    citations: 0,
+    status: "To appear",
+    bibtex: `@inproceedings{dawoud2027php2shell,
+  title={Attack, Defense and AI: A First-Look Measurement of the php2shell Emergency},
+  author={Dawoud, Mohamed Moustafa and Du, Wentao and Xue, Diwen and Sundara Raman, Ram},
+  booktitle={Passive and Active Measurement Conference (PAM 2027)},
+  year={2027}
+}`,
+  },
+  {
     id: "age-verification-2027",
     title: "The Impact of US Age Verification Laws on Adult Content Consumption",
     authors: [

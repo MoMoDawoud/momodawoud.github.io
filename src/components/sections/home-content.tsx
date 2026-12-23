@@ -18,6 +18,7 @@ import { FadeIn } from "@/components/animations/fade-in";
 const privauditPress = publications.find((p) => p.id === "privaudit-ccpa-2026")?.press ?? [];
 
 const news: { date: string; text: string; mood?: "good" | "bad"; title?: string; links?: { text: string; href: string }[] }[] = [
+  { date: "December 2026", text: "Our paper Attack, Defense and AI: A First-Look Measurement of the php2shell Emergency has been accepted at PAM 2027! 🎉🎉", mood: "good", title: "Attack, Defense and AI: A First-Look Measurement of the php2shell Emergency" },
   { date: "December 2026", text: "PrivAudit was covered by POLITICO Pro’s California Decoded (“Cyber-proofing California”), UC Santa Cruz News, The Primary, All About Cookies, Tech Xplore, and TechRepublic", mood: "good", links: privauditPress.map((p) => ({ text: p.outlet, href: p.href })) },
   { date: "December 2026", text: "Our paper The Impact of US Age Verification Laws on Adult Content Consumption has been accepted at USENIX Security 2027! 🎉🎉", mood: "good", title: "The Impact of US Age Verification Laws on Adult Content Consumption" },
   { date: "December 2026", text: "Joined the Program Committee of USEC 2027, the 17th Workshop on Usable Security and Privacy", mood: "good" },
