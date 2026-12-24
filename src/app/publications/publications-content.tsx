@@ -148,6 +148,16 @@ function PublicationRow({ publication, onTagClick, activeTag }: { publication: P
                 [Video]
               </a>
             )}
+            {publication.links.website && (
+              <a
+                href={publication.links.website}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-accent"
+              >
+                [Website]
+              </a>
+            )}
             {publication.links.doi && (
               <a
                 href={`https://doi.org/${publication.links.doi}`}

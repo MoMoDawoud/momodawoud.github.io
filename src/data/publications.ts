@@ -21,6 +21,8 @@ export interface Publication {
     slides?: string;
     video?: string;
     doi?: string;
+    /** Companion or interactive project website. */
+    website?: string;
   };
   citations?: number;
   /** Media coverage of the paper, most prominent outlet first. */
@@ -80,9 +82,9 @@ export const publications: Publication[] = [
     year: 2027,
     type: "conference",
     abstract:
-      "We leverage individual-level panel data derived from mobile browsing activity to study the impact of age verification laws on adult content consumption, from both compliant and non-compliant sites, in the US.",
+      "Age verification (AV) laws are gaining traction worldwide to reduce children's exposure to potentially harmful content online. However, critics argue that AV laws are either ineffective because they can be easily bypassed (e.g., with VPNs), or counterproductive because they may displace minors and adults alike from compliant to potentially less safe sites. Evaluating these hypotheses is challenging, as websites respond to AV laws differently (if at all), and experiments may fail to capture the sensitive, private context in which users encounter age verification. We address this challenge by combining a large panel of mobile browsing histories from 2022 to 2025 (n=107,444) with measurements of how 948 adult websites responded to AV laws across all 50 US states. We conduct two complementary difference-in-differences studies: the first exploits the staggered enactment of AV laws to estimate their impact on compliant and non-compliant adult website visits and VPN use; the second estimates how users respond to age-verification gates and geolocation-based blocks. We find that AV laws reduce time spent on compliant websites relative to non-compliant ones, but this substitution is driven more by geolocation-based blocks than by age-verification gates. When given the option to verify their age, many users do so rather than switch to a non-compliant website. Altogether, our findings suggest that the effects of AV laws depend critically on how websites comply and reveal a gap between users' stated privacy concerns and revealed behavior.",
     summary:
-      "Using individual-level mobile browsing panel data, we estimate how US state age verification laws changed adult content consumption at compliant and non-compliant sites.",
+      "Combining 107,444 mobile browsing histories (2022 to 2025) with how 948 adult websites responded to age verification laws in all 50 US states, we find that the laws shift time away from compliant sites, driven more by geolocation blocks than by verification gates. Given the option, many users verify their age instead of switching to a non-compliant site.",
     tags: [
       "Policy Impact",
       "Regulatory Auditing",
@@ -90,7 +92,11 @@ export const publications: Publication[] = [
       "Difference-in-Differences",
       "Adult Content",
     ],
-    links: {},
+    links: {
+      paper: "https://arxiv.org/abs/2612.35940",
+      pdf: "https://arxiv.org/pdf/2612.35940",
+      website: "https://age-verification.usenix27.workers.dev",
+    },
     citations: 0,
     status: "To appear",
     bibtex: `@inproceedings{cuevas2027ageverification,

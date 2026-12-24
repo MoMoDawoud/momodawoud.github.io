@@ -75,6 +75,7 @@ export default async function PublicationPage({ params }: PageProps) {
     pub.links.code ? { label: "Code", href: pub.links.code } : null,
     pub.links.slides ? { label: "Slides", href: pub.links.slides } : null,
     pub.links.video ? { label: "Video", href: pub.links.video } : null,
+    pub.links.website ? { label: "Website", href: pub.links.website } : null,
     pub.links.doi ? { label: "DOI", href: `https://doi.org/${pub.links.doi}` } : null,
   ].filter((l): l is { label: string; href: string } => l !== null);
 
